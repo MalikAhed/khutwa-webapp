@@ -4,7 +4,7 @@
 
 | Item | Value |
 | --- | --- |
-| Source | `MalikAhed/khutwa-app`, branch `main` |
+| Source | `MalikAhed/khutwa-webapp`, branch `main` |
 | Local checkout | `/home/malikabuallatta/khutwa-app/khutwa-app` |
 | Production | `https://khutwaa.pages.dev` |
 | Pages project / account | `khutwaa` / `f6200f8f16ec1abc5f7fb7768f2ffd7f` |

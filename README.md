@@ -1,6 +1,6 @@
 # Khutwa · خطوة
 
-Arabic Tawjihi study app. **Live:** [khutwaa.pages.dev](https://khutwaa.pages.dev/) · **Source:** [MalikAhed/khutwa-app](https://github.com/MalikAhed/khutwa-app)
+Arabic Tawjihi study web app. **Live:** [khutwaa.pages.dev](https://khutwaa.pages.dev/) · **Source:** [MalikAhed/khutwa-webapp](https://github.com/MalikAhed/khutwa-webapp)
 
 Work in `khutwa-app/khutwa-app/`. The sibling `learn/` is a preserved legacy checkout, not the deployment source.
 

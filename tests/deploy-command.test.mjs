@@ -22,7 +22,7 @@ appendFileSync(process.env.COMMAND_LOG, JSON.stringify([tool, ...args]) + '\\n')
 const key = tool + ' ' + args.slice(0, 2).join(' ');
 const sha = 'a'.repeat(40);
 if (key === 'git branch --show-current') console.log('main');
-else if (key === 'git remote get-url') console.log('https://github.com/MalikAhed/khutwa-app.git');
+else if (key === 'git remote get-url') console.log(process.env.DEPLOY_TEST_ORIGIN || 'https://github.com/MalikAhed/khutwa-webapp.git');
 else if (key === 'git status --porcelain') console.log(process.env.DIRTY || '');
 else if (key === 'git rev-list --count') console.log(process.env.BEHIND || '0');
 else if (key === 'git rev-parse HEAD') console.log(sha);
@@ -31,9 +31,9 @@ else if (key === 'gh run list') {
   const dispatched = readFileSync(process.env.COMMAND_LOG, 'utf8').includes('["gh","workflow","run"');
   const ids = dispatched ? [101, 102] : [101];
   console.log(JSON.stringify(ids.map(databaseId => ({ databaseId, displayTitle:'Deploy ' + sha,
-    url:'https://github.com/MalikAhed/khutwa-app/actions/runs/' + databaseId }))));
+    url:'https://github.com/MalikAhed/khutwa-webapp/actions/runs/' + databaseId }))));
 } else if (key === 'gh workflow run') {
-  if (process.env.RETURN_URL) console.log('https://github.com/MalikAhed/khutwa-app/actions/runs/102');
+  if (process.env.RETURN_URL) console.log('https://github.com/MalikAhed/khutwa-webapp/actions/runs/102');
 } else if (key === 'gh run watch') process.exit(Number(process.env.WATCH_EXIT || 0));
 else if (!['git fetch origin', 'git push origin', 'gh auth status'].includes(key)) {
   console.error('Unexpected command:', key); process.exit(2);
@@ -50,6 +50,12 @@ else if (!['git fetch origin', 'git push origin', 'gh auth status'].includes(key
 
 test('preflight checks the source without pushing or dispatching', async t => {
   const result = await runDeploy(t, { args:['--check'] });
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.calls.every(call => !['push', 'workflow'].includes(call[1])));
+});
+
+test('preflight accepts the earlier GitHub remote URL', async t => {
+  const result = await runDeploy(t, { args:['--check'], env:{ DEPLOY_TEST_ORIGIN:'https://github.com/MalikAhed/khutwa-app.git' } });
   assert.equal(result.status, 0, result.stderr);
   assert.ok(result.calls.every(call => !['push', 'workflow'].includes(call[1])));
 });
