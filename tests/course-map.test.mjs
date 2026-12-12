@@ -4,10 +4,10 @@ import { getSubjectCardPresentation, renderCourseMapMarkup } from "../src/ui/cou
 import { getIctPartQuestions } from "../src/data/lessons/ict/exam-lessons.js";
 import { getSubjectRoadmap } from "../src/data/subject-roadmaps.js";
 
-const ictQuestionTotal = getSubjectRoadmap("ict").units.flatMap(unit => unit.lessons)
+const publishedIctIds = getSubjectRoadmap("ict").units.flatMap(unit => unit.lessons)
   .filter(lesson => !lesson.hidden)
-  .flatMap(lesson => lesson.parts)
-  .reduce((total, part) => total + getIctPartQuestions(part.id).length, 0);
+  .flatMap(lesson => lesson.parts.flatMap(part => getIctPartQuestions(part.id).map(question => question.id)));
+const ictQuestionTotal = publishedIctIds.filter(id => id !== "ict-unit4-osi-mcq-7").length;
 
 test("the learning map contains no development reference nodes", () => {
   assert.doesNotMatch(renderCourseMapMarkup(), /data-lesson-studio/);
@@ -49,6 +49,8 @@ test("Rated Questions has accessible difficulty actions and zero counts before a
 
 test("card actions reflect learner progress while publication stays independent", () => {
   const subject = { id:"ict", name:"المادة", status:"available" };
+  assert.equal(publishedIctIds.length, 339);
+  assert.equal(ictQuestionTotal, 338);
   assert.equal(getSubjectCardPresentation(subject).totalLessons, 5);
   assert.equal(getSubjectCardPresentation(subject).totalCount, ictQuestionTotal);
   const oneQuestion = getSubjectCardPresentation(subject, { learning:{ currentQuestionsSolved:1, currentQuestionsTotal:ictQuestionTotal } });

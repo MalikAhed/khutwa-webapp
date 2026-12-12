@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { ADABI_SUBJECTS, COURSE_SUBJECTS, SCIENTIFIC_SUBJECTS, getCourseSubjects } from '../src/data/course.js';
 import { isCurriculumQuestionHidden } from '../src/data/curriculum-visibility.js';
+import { DUPLICATE_LOCATIONS } from '../src/data/question-duplicate-locations.js';
 import { getSubjectRoadmap } from '../src/data/subject-roadmaps.js';
 import { loadSubjectLessonPart } from '../src/data/lessons/subject-lesson-registry.js';
 import { QUESTION_REWARDS, getQuestionXp, resolveQuestionLocation } from '../src/domain/question-rewards.js';
@@ -53,9 +54,12 @@ test('Adabi roadmap parts resolve native lessons, question identities, free star
     const lessons = roadmap.units.flatMap(unit => unit.lessons);
     assert.ok(lessons.length > 0);
     const ids = lessons.flatMap(lesson => lesson.parts.flatMap(part => part.questionIds));
-    const excluded = ids.filter(isCurriculumQuestionHidden);
+    const excluded = ids.filter(id => isCurriculumQuestionHidden(id, subject.id));
     assert.equal(excluded.length, excludedCounts[subject.id] || 0);
-    assert.equal(getSubjectCardPresentation(subject).totalCount, ids.length - excluded.length);
+    // Legacy IDs retain progress. Links lead to the single exercise counted on the card.
+    const redirects = new Map((DUPLICATE_LOCATIONS[subject.id] || []).map(([id, , , kept]) => [id, kept]));
+    const hidden = new Set([...excluded, ...redirects.keys()]);
+    assert.equal(getSubjectCardPresentation(subject).totalCount, ids.filter(id => !hidden.has(id)).length, subject.id);
     for (const lesson of lessons) for (const part of lesson.parts) {
       const key = { subjectId:subject.id, lessonId:lesson.id, partId:part.id, stepId:part.questionIds[0] };
       assert.deepEqual(resolveQuestionLocation(key), key);
@@ -63,7 +67,7 @@ test('Adabi roadmap parts resolve native lessons, question identities, free star
       assert.equal(native.status, 'published');
       assert.deepEqual(native.steps.map(step => step.id), part.questionIds);
       const url = createRouteUrl('https://example.com/?page=learn', { subject:subject.id, lesson:lesson.id, part:part.id, question:key.stepId });
-      assert.equal(readRoute(url.search).question, key.stepId);
+      assert.equal(readRoute(url.search).question, redirects.get(key.stepId) ?? key.stepId);
     }
     assert.ok(hasFreeLessonPractice({ subjectId:subject.id, lessonId:lessons[0].id }));
     if (lessons.length > 1) assert.ok(hasFreeLessonPractice({ subjectId:subject.id, lessonId:lessons[1].id }));

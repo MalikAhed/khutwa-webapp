@@ -11,13 +11,17 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor, onEvent }) => {
   onEvent(({ method, params }) => {
     if (method === "Fetch.requestPaused") held.set(params.request.url, params.requestId);
     if (method === "Network.requestWillBeSent") requests.push(params.request.url);
-    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.text);
+    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description || params.exceptionDetails.text);
   });
-  const release = async (suffix, fail = false) => {
+  const takeRequest = async (suffix) => {
     for (let n = 0; n < 300 && !held.has(base + suffix); n++) await delay(20);
     const requestId = held.get(base + suffix);
     assert.ok(requestId, `Expected ${suffix}`);
     held.delete(base + suffix);
+    return requestId;
+  };
+  const release = async (suffix, fail = false) => {
+    const requestId = await takeRequest(suffix);
     await send(fail ? "Fetch.failRequest" : "Fetch.continueRequest", fail ? { requestId, errorReason:"Failed" } : { requestId });
   };
   const output = process.env.BROWSER_SPLASH_DIR || "/tmp/learn-splash-review";
@@ -55,6 +59,29 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor, onEvent }) => {
     // Full staged downloads and cache persistence are covered by browser-content-loading.
     await send("Emulation.setEmulatedMedia", { features:[] });
   }
+  // A failed static dependency prevents bootstrap itself from running.
+  await send("Fetch.enable", { patterns:[{ urlPattern:"*src/app/route.js", requestStage:"Request" }] });
+  await send("Page.navigate", { url:base + "?flow=sign-in" });
+  await release("src/app/route.js", true);
+  await waitFor("document.activeElement.matches('.app-splash__recovery button')");
+  await send("Fetch.disable");
+  await evaluate("document.activeElement.click()");
+  await waitFor("!document.querySelector('#app-splash') && document.querySelector('[data-sign-in-form]')");
+  assert.equal(await evaluate("location.search"), "?flow=sign-in");
+  // A downloaded module can throw before it installs its own retry handler.
+  await send("Fetch.enable", { patterns:[{ urlPattern:"*src/bootstrap.js", requestStage:"Request" }] });
+  await send("Page.navigate", { url:base + "?flow=sign-in" });
+  await send("Fetch.fulfillRequest", {
+    requestId:await takeRequest("src/bootstrap.js"), responseCode:200,
+    responseHeaders:[{ name:"Content-Type", value:"text/javascript" }],
+    body:Buffer.from('throw new Error("Simulated bootstrap evaluation failure")').toString("base64"),
+  });
+  await waitFor("document.activeElement.matches('.app-splash__recovery button')");
+  assert.match(errors.shift(), /^Error: Simulated bootstrap evaluation failure/);
+  await send("Fetch.disable");
+  await evaluate("document.activeElement.click()");
+  await waitFor("!document.querySelector('#app-splash') && document.querySelector('[data-sign-in-form]')");
+  assert.equal(await evaluate("location.search"), "?flow=sign-in");
   // Failed required asset: show a keyboard-operable retry, then recover.
   await send("Fetch.enable", { patterns:[{ urlPattern:"*src/styles/course-map.css", requestStage:"Request" }] });
   await send("Page.navigate", { url:base });

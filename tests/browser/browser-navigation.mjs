@@ -38,8 +38,10 @@ for (const width of [1440, 390]) {
     await navigate("?page=learn");
     await waitFor("document.querySelector('[data-learner-dashboard]') && document.body.dataset.accountType === 'free' && !document.body.classList.contains('product-flow-active')");
     assert.equal(await evaluate("Boolean(document.querySelector('[data-more-tab], .question-review-opener, [data-prototype-scenario]'))"), false);
-    const pages = await evaluate("[...document.querySelectorAll('.nav-item')].filter(item=>item.getClientRects().length).map(item=>item.dataset.page)");
+    const pages = await evaluate("[...document.querySelectorAll('.nav-item[data-page]')].map(item=>item.dataset.page)");
     assert.deepEqual(pages, ["learn", "rated-questions", "quests", "shop", "friends", "super", "more"]);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('.nav-item[data-page]')].filter(item=>item.getClientRects().length).map(item=>item.dataset.page)"), ["learn","rated-questions","quests","shop"]);
+    assert.equal(await evaluate("Boolean(document.querySelector('[data-mobile-profile]').getClientRects().length)"), width === 390);
     const subjectNames = await evaluate("[...document.querySelectorAll('.subject-card h2')].map(node=>node.textContent)");
     await evaluate("document.querySelector('[data-page=rated-questions]').click()");
     await waitFor("location.search === '?page=rated-questions' && document.querySelector('[data-page=rated-questions].active')");
@@ -49,6 +51,16 @@ for (const width of [1440, 390]) {
     assert.equal(await evaluate("document.querySelectorAll('.rated-subject-difficulty').length"), subjectNames.length * 3, "each subject has Easy, Medium and Hard sections");
     assert.equal(await evaluate("document.querySelector('.dashboard-stats').getClientRects().length"), 0, "Rated Questions has no streak or level cards");
     assert.equal(await evaluate("document.querySelector('.learner-dashboard__header').getClientRects().length"), 0, "Rated Questions starts with the subjects section");
+    for (const back of ["document.querySelector('.lesson-back').click()", "history.back()"]) {
+      const opener = "document.querySelector('[data-rated-subject=islamic-education][data-rating=hard]')";
+      await evaluate(opener + ".focus()");
+      const top = await evaluate("window.scrollY");
+      await evaluate(opener + ".click()");
+      await waitFor("document.querySelector('.rated-question-toggle')");
+      await evaluate(back);
+      await waitFor("document.activeElement === " + opener);
+      assert.equal(await evaluate("window.scrollY"), top, "Returning restores the chosen difficulty and its scroll position");
+    }
     await navigate("?page=rated-questions");
     assert.equal(await evaluate("document.querySelector('.nav-item.active').dataset.page"), "rated-questions", "Rated Questions survives a fresh document load");
     assert.equal(await evaluate("document.querySelector('.dashboard-stats').getClientRects().length"), 0);

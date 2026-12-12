@@ -86,6 +86,8 @@ try {
    assert.ok(offerStyle.priceCenterOffset<1,'the old price aligns with the current price');
    assert.equal(await sheet.locator('[data-energy-timer]').evaluate(node=>getComputedStyle(node).color),'rgb(21, 158, 53)');
    assert.equal(await sheet.locator('.super-plan__label').last().textContent(),'مواد محددة');
+   assert.equal(await plans.last().locator('.super-plan__unit').innerText(),'لكل مادة');
+   assert.equal(await plans.first().locator('.super-plan__unit').count(),0,'the bundle price is for all subjects');
    assert.doesNotMatch(await sheet.locator('.super-plan__label').first().textContent(),/[٩9]/);
    const alignment=await plans.evaluateAll(cards=>cards.map(card=>{const a=card.getBoundingClientRect(),b=card.querySelector('.super-plan__main').getBoundingClientRect();return {height:a.height,offset:Math.abs((a.top+a.bottom-b.top-b.bottom)/2)};}));
    assert.ok(Math.abs(alignment[0].height-alignment[1].height)<1,'plan cards have equal proportions');
@@ -165,6 +167,18 @@ try {
    assert.ok(grid.every(card=>Math.abs(card.width-card.height)<1),'each subject has a square card');
    const columns=width>760?3:2;
    assert.ok(grid.slice(0,columns).every(card=>Math.abs(card.top-grid[0].top)<1)&&grid[columns].top>grid[0].bottom,`the grid has ${columns} columns`);
+   // Follow the keyboard's actual scroll behavior instead of scrolling the cards into view for it.
+   if(width===390||width===1440) {
+    for(let i=0;i<grid.length;i++) {
+     await page.keyboard.press('Tab');
+     const visible=await picker.locator('[name="super-subject"]').nth(i).evaluate(input=>{
+      const card=input.closest('label').getBoundingClientRect();
+      const footer=input.closest('[data-super-picker]').querySelector('footer').getBoundingClientRect();
+      return input===document.activeElement && card.top>=7 && card.bottom<=footer.top-7;
+     });
+     assert.ok(visible,`${width}x${height}: focused subject ${i+1} and its outline stay above checkout`);
+    }
+   }
    const first=picker.locator('input[value="mathematics"]');
    await first.focus();
    await page.keyboard.press('Space');
@@ -177,7 +191,7 @@ try {
    assert.equal(await picker.locator('[data-super-total]').textContent(),'15','deselecting subtracts the subject price');
    await first.check();
    const footerBefore=await picker.locator('footer').boundingBox();
-   await sheet.evaluate(node=>{node.scrollTop=node.scrollHeight;});
+   await picker.locator('.super-subject-picker__scroll').evaluate(node=>{node.scrollTop=node.scrollHeight;});
    const footerAfter=await picker.locator('footer').boundingBox();
    assert.ok(Math.abs(footerBefore.y-footerAfter.y)<1&&footerAfter.y+footerAfter.height<=height+1,'the golden action stays fixed at the viewport bottom');
    assert.ok(await picker.locator('.super-subject-picker__card').last().evaluate(node=>node.getBoundingClientRect().bottom<=document.querySelector('.super-subject-picker__footer').getBoundingClientRect().top),'the last subject can be scrolled above the footer');

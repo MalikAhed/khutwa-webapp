@@ -18,7 +18,7 @@ The command reads this table and current source, without an index or cache. Uniq
 
 | Task | Start here | Focused check |
 | --- | --- | --- |
-| Startup/splash | `index.html`, `src/bootstrap.js`, `src/ui/splash-screen.js`, `src/services/preview-updates.js` | `npm run test:splash` |
+| Startup/splash | `index.html`, `src/startup-recovery.js`, `src/bootstrap.js`, `src/ui/splash-screen.js`, `src/services/preview-updates.js` | `npm run test:splash` |
 | Background content downloads | `src/app/background-loading.js`, `src/services/download-queue.js`, `content-worker.js`, `scripts/content-manifest.mjs` | `node --test tests/background-loading.test.mjs tests/download-queue.test.mjs tests/content-worker.test.mjs`; `node tests/browser/browser-download-policy.mjs`; `node tests/browser/browser-content-updates.mjs`; `npm run package:preview`; `node tests/browser/browser-content-loading.mjs` |
 | Routes/navigation | `src/main.js`, `src/app/route.js`, `src/app/view-lifecycle.js` | `node --test tests/route.test.mjs tests/view-lifecycle.test.mjs`; `npm run test:ui-fixes` |
 | Accounts/onboarding | `src/services/learner-session.js`, `src/services/auth-client.js`, `src/ui/visitor-flow.js`, `src/ui/visitor-flow-markup.js` | `npm run test:accounts`; `node --test tests/auth-client.test.mjs tests/learner-session.test.mjs`; restart/reconnect: `node tests/browser/browser-session-restore.mjs`; packaged paywall/starter access: `node tests/browser/browser-offline-paywall.mjs`; packaged offline/clock/outbox: `node tests/browser/browser-offline-access.mjs` (also set OFFLINE_BROWSER=webkit for WebKit with all origin connections denied); lease: `node --test tests/offline-access.test.mjs` |

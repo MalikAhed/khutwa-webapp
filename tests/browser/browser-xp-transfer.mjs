@@ -26,7 +26,8 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
         }
         collectionStats.peak=Math.max(collectionStats.peak,root.querySelectorAll('.subject-xp-particle').length);
         const remaining=Number(root.querySelector('.subject-gain--xp [data-gain-count]').textContent);
-        collectionStats.transferCorrect &&= remaining===collectionStats.earned-collectionStats.emitted;
+        const moving=root.querySelector('.subject-xp-particles');
+        collectionStats.transferCorrect &&= remaining===collectionStats.earned-(moving?collectionStats.emitted:0);
         if(root.dataset.animationState==='complete')collectionStats.done=performance.now()-collectionStats.start;
       });
       collectionObserver.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['data-animation-state']});
@@ -64,11 +65,17 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
   assert.equal(await evaluate("document.querySelector('[data-level-up]')"),null,"sessions below the next level have no celebration");
   for (const width of [1440,390,320]) {
     await send("Emulation.setDeviceMetricsOverride", {width,height:844,deviceScaleFactor:1,mobile:width<600});
-    await evaluate("mountCollection(100,180)");
-    assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"100");
-    assert.equal(await evaluate("document.querySelectorAll('.subject-xp-particle').length"),0,"statistics appear before bolts leave");
-    assert.equal(await evaluate("document.querySelector('[data-level-up]').hidden"),true,"the next level is hidden until XP arrives");
-    await evaluate("document.querySelector('[data-template-primary]').focus()");
+    // Capture one frame: separate CDP calls can straddle the first departure.
+    const initial=await evaluate(`(()=>{
+      mountCollection(100,180);
+      document.querySelector('[data-template-primary]').focus();
+      return {earned:document.querySelector('.subject-gain--xp [data-gain-count]').textContent,
+        bolts:document.querySelectorAll('.subject-xp-particle').length,
+        hidden:document.querySelector('[data-level-up]').hidden};
+    })()`);
+    assert.equal(initial.earned,"100");
+    assert.equal(initial.bolts,0,"statistics appear before bolts leave");
+    assert.equal(initial.hidden,true,"the next level is hidden until XP arrives");
     await waitFor("document.querySelectorAll('.subject-xp-particle').length>8");
     const shot=await send("Page.captureScreenshot",{format:"png"});
     await writeFile(`/tmp/session-xp-${width}.png`,Buffer.from(shot.data,"base64"));
@@ -85,7 +92,7 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
     assert.ok(stats.originError<1,"all bolts originate at the main SVG beside the number");
     assert.ok(stats.peak<=80);
     assert.ok(stats.done>small.done,"larger rewards take longer");
-    assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"0");
+    assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"100","the tile returns to the earned amount");
     assert.equal(await evaluate("document.querySelector('[data-level-number]').textContent"),"2");
     assert.equal(await evaluate("document.querySelector('.completion-level [role=progressbar]').getAttribute('aria-valuenow')"),"80");
     const fit=await evaluate(`(()=>{const footer=document.querySelector('.level-layout-actions').getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth,footer:footer.bottom<=innerHeight+1,stats:[...document.querySelectorAll('.subject-gain > strong')].every(node=>node.scrollWidth<=node.clientWidth+1)};})()`);
@@ -103,11 +110,12 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
   await waitFor("document.querySelector('.subject-xp-particle')");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await waitFor("document.querySelector('.subject-completion').dataset.animationState==='complete' && !document.querySelector('.subject-xp-particle')");
-  assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"0");
+  assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"100","interrupting motion preserves the earned amount");
   assert.equal(await evaluate("document.querySelector('.completion-level [role=progressbar]').getAttribute('aria-valuenow')"),"80");
   assert.equal(await evaluate("document.querySelector('[data-level-up]').hidden"),false);
   assert.equal(await evaluate("document.querySelector('.completion-level-up-art').style.transform"),"translateY(0px) scale(1)","switching motion off settles the badge");
   await evaluate("mountCollection(100,180)");
+  assert.equal(await evaluate("document.querySelector('.subject-gain--xp [data-gain-count]').textContent"),"100","initial reduced motion shows the earned amount");
   assert.equal(await evaluate("document.querySelector('[data-level-up-number]').textContent"),"2","initial reduced motion shows the final earned level");
   assert.equal(await evaluate("document.querySelectorAll('.completion-level-up-spark').length && document.querySelector('.completion-level-up-spark').getAnimations().length"),0);
   for (const [width,height] of [[390,600],[900,450]]) {

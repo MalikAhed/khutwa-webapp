@@ -17,6 +17,7 @@ test('static artifact is self-contained, fixture-only and excludes private/sourc
   const { version } = JSON.parse(await readFile(path.join(output, 'release.json'), 'utf8'));
   assert.match(version, /^[a-f0-9]{16}$/);
   assert.ok(html.includes(`src/bootstrap.js?v=${version}`));
+  assert.ok(html.includes(`src/startup-recovery.js?v=${version}`));
   assert.ok(html.includes(`src/styles/lesson.css?v=${version}`));
   assert.ok((await readFile(path.join(output, 'src/bootstrap.js'), 'utf8')).includes(`import("./main.js?v=${version}")`));
   assert.ok((await readFile(path.join(output, 'src/styles/lesson.css'), 'utf8')).includes(`./lesson/question-navigation.css?v=${version}`));
@@ -41,6 +42,9 @@ test('static artifact is self-contained, fixture-only and excludes private/sourc
   const referenceOnly = 'assets/lessons/islamic-education/source-crops/islamic-tasnif-2025-p019-madd-rules.webp';
   await access(referenceOnly);
   await assert.rejects(access(path.join(output, referenceOnly)), { code:'ENOENT' });
+  await access(path.join(output, 'assets/mascot/rocky-wave.svg'));
+  await access(path.join(output, 'assets/illustrations/sky-mobile.webp'));
+  assert.ok(!files.includes('assets/illustrations/sky-mobile.png'), 'source PNG stays out of the shipped artwork');
   const retainedTeaching = 'assets/lessons/ict/summary/access-p003-relational.webp';
   assert.equal(catalogFiles.has(retainedTeaching), false, 'historical teaching is outside the active download catalog');
   await access(path.join(output, retainedTeaching));

@@ -16,14 +16,16 @@ export function superContactUrl(plan, subjects = [], learnerName = '', contact =
 
 export function superSubjectPickerMarkup(priceIls, selection = undefined) {
   return `<section class="super-subject-picker" data-super-picker hidden aria-labelledby="super-subject-picker-title">
-    <header class="super-subject-picker__header">
-      <button class="auth-back" type="button" data-super-picker-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span>العودة إلى الخطط</span></button>
-      <h2 id="super-subject-picker-title" tabindex="-1">اختر موادك</h2>
-      <p>${priceIls} ₪ لكل مادة في السنة</p>
-    </header>
-    <fieldset class="onboarding-choice-grid super-subject-picker__grid"><legend class="super-invitation__sr-only">اختر المواد التي تريد الاشتراك بها</legend>
-      ${getCourseSubjects(selection).filter(subject => subject.status === 'available').map(subject => `<label class="onboarding-choice super-subject-picker__card"><input type="checkbox" name="super-subject" value="${escapeHtml(subject.id)}"><span class="onboarding-choice__marker" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span><img src="assets/subjects/super-icons/${escapeHtml(subject.artwork || subject.id)}.webp" alt="" width="160" height="160"><strong>${escapeHtml(subject.name)}</strong></label>`).join('')}
-    </fieldset>
+    <div class="super-subject-picker__scroll">
+      <header class="super-subject-picker__header">
+        <button class="auth-back" type="button" data-super-picker-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span>العودة إلى الخطط</span></button>
+        <h2 id="super-subject-picker-title" tabindex="-1">اختر موادك</h2>
+        <p>${priceIls} ₪ لكل مادة في السنة</p>
+      </header>
+      <fieldset class="onboarding-choice-grid super-subject-picker__grid"><legend class="super-invitation__sr-only">اختر المواد التي تريد الاشتراك بها</legend>
+        ${getCourseSubjects(selection).filter(subject => subject.status === 'available').map(subject => `<label class="onboarding-choice super-subject-picker__card"><input type="checkbox" name="super-subject" value="${escapeHtml(subject.id)}"><span class="onboarding-choice__marker" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span><img src="assets/subjects/super-icons/${escapeHtml(subject.artwork || subject.id)}.webp" alt="" width="160" height="160"><strong>${escapeHtml(subject.name)}</strong></label>`).join('')}
+      </fieldset>
+    </div>
     <footer class="super-subject-picker__footer"><div class="super-subject-picker__footer-content">
       <p class="super-subject-picker__summary" role="status" aria-live="polite" aria-atomic="true"><span class="super-subject-picker__selection"><span>المواد المختارة</span><bdi class="super-subject-picker__count" data-super-selected-count>0</bdi></span><span>المجموع: <strong><bdi data-super-total>0</bdi> ₪</strong><small> / سنة</small></span></p>
       <a class="system-action system-action--gold energy-depletion__activate" data-super-picker-continue target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1"><span class="energy-depletion__activate-label">متابعة الاشتراك</span></a>
@@ -79,7 +81,7 @@ export function mountSuperSubjectPicker({ dialog, plan, signal, checkout, learne
       dialog.dataset.step = 'subjects';
       dialog.setAttribute('aria-labelledby', 'super-subject-picker-title');
       update();
-      dialog.scrollTop = 0;
+      picker.querySelector('.super-subject-picker__scroll').scrollTop = 0;
       picker.querySelector('h2').focus({ preventScroll:true });
     },
     back,

@@ -62,7 +62,7 @@
   "dependencies": {
     "@highlightjs/cdn-assets": "11.11.1",
     "awesome-phonenumber": "7.8.0",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "marked": "18.0.7"
   },
   "devDependencies": {

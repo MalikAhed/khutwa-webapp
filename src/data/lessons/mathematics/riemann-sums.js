@@ -211,7 +211,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 إذا كانت \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msub><mi mathvariant="normal">σ</mi><mrow><mn dir="ltr">٤</mn></mrow></msub></mrow><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><mn dir="ltr">٢</mn><mo>،</mo><mn dir="ltr">٤</mn><mo>،</mo><mn dir="ltr">٦</mn><mo>،</mo><mn dir="ltr">٨</mn><mo>،</mo><mn dir="ltr">١٠</mn><mo stretchy="true" fence="true">}</mo></mrow></mrow></math>\` تجزئة رباعية للفترة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo stretchy="true" fence="true">[</mo><mn dir="ltr">٢</mn><mo>،</mo><mn dir="ltr">١٠</mn><mo stretchy="true" fence="true">]</mo></mrow></math>\`، فما العلاقة بين أطوال الفترات الجزئية الناتجة عنها؟
 final-answer:
-**الأطوال متساوية، وطول كل فترة جزئية ٢.**
+**الأطوال متساوية، وطول كل فترة جزئية \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\`.**
 solution:
 طول كل فترة جزئية يساوي طرفها الأكبر ناقص الأصغر؛ نحسب فروق النقاط المتتالية فنجدها متساوية.
 
@@ -244,7 +244,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 للتجزئة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msub><mi mathvariant="normal">σ</mi><mrow><mn dir="ltr">٤</mn></mrow></msub></mrow><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><mn dir="ltr">٢</mn><mo>،</mo><mn dir="ltr">٤</mn><mo>،</mo><mn dir="ltr">٦</mn><mo>،</mo><mn dir="ltr">٨</mn><mo>،</mo><mn dir="ltr">١٠</mn><mo stretchy="true" fence="true">}</mo></mrow></mrow></math>\`، كم عدد الفترات الجزئية؟
 final-answer:
-**٤ فترات جزئية.**
+**\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` فترات جزئية.**
 solution:
 كل نقطتين متتاليتين تحددان فترة؛ عدد الفترات أقل من عدد النقاط بواحد.
 
@@ -263,7 +263,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 للتجزئة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msub><mi mathvariant="normal">σ</mi><mrow><mn dir="ltr">٤</mn></mrow></msub></mrow><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><mn dir="ltr">٢</mn><mo>،</mo><mn dir="ltr">٤</mn><mo>،</mo><mn dir="ltr">٦</mn><mo>،</mo><mn dir="ltr">٨</mn><mo>،</mo><mn dir="ltr">١٠</mn><mo stretchy="true" fence="true">}</mo></mrow></mrow></math>\`، كم عدد عناصر التجزئة؟ ماذا تلاحظ؟
 final-answer:
-**٥ عناصر؛ عدد العناصر يزيد واحدًا على عدد الفترات الجزئية.**
+**\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٥</mn></math>\` عناصر؛ عدد العناصر يزيد واحدًا على عدد الفترات الجزئية.**
 solution:
 نعد النقاط بما فيها طرفا الفترة.
 
@@ -3979,7 +3979,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 إذا كانت \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msub><mi mathvariant="normal">σ</mi><mrow><mi mathvariant="normal">ن</mi></mrow></msub></mrow></math>\` تجزئة منتظمة للفترة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mo stretchy="true">[</mo><mrow><mi mathvariant="normal">أ</mi><mo>،</mo><mn dir="ltr">٨</mn></mrow><mo stretchy="true">]</mo></mrow></mrow></math>\` بحيث \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msub><mi mathvariant="normal">س</mi><mrow><mi mathvariant="normal">ر</mi></mrow></msub><mo>−</mo><msub><mi mathvariant="normal">س</mi><mrow><mi mathvariant="normal">ر</mi><mo>−</mo><mn dir="ltr">١</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn dir="ltr">١</mn></mrow><mrow><mn dir="ltr">٤</mn></mrow></mfrac></mrow></math>\` لجميع قيم \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ر</mi></mrow></math>\` الممكنة، فما عدد عناصر التجزئة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msub><mi mathvariant="normal">σ</mi><mrow><mi mathvariant="normal">ن</mi></mrow></msub></mrow></math>\` علماً بأن العنصر الخامس فيها يساوي \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣</mn></mrow></math>\`؟
 final-answer:
-**عدد عناصر التجزئة: ٢٥ عنصرًا.**
+**عدد عناصر التجزئة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢٥</mn></math>\` عنصرًا.**
 solution:
 المعطيات التي سنستخدمها:
 
@@ -4807,7 +4807,7 @@ body:
 أوجد عدد نقاط σ بدلالة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ن</mi></math>\`، ثم اكتب الفترة الجزئية الثانية عشرة عندما \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ن</mi><mo>=</mo><mn dir="ltr">١٨</mn></mrow></math>\`.
 final-answer:
 - **عدد النقاط:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn><mi mathvariant="normal">ن</mi><mo>+</mo><mn dir="ltr">١</mn></mrow></math>\`.
-- **الفترة الجزئية الثانية عشرة عند ن = ١٨:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mfrac><mn dir="ltr">٢٣</mn><mn dir="ltr">٦</mn></mfrac><mo>،</mo><mn dir="ltr">٤</mn><mo>]</mo></mrow></math>\`.
+- **الفترة الجزئية الثانية عشرة عند \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ن</mi><mo>=</mo><mn dir="ltr">١٨</mn></mrow></math>\`:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mfrac><mn dir="ltr">٢٣</mn><mn dir="ltr">٦</mn></mfrac><mo>،</mo><mn dir="ltr">٤</mn><mo>]</mo></mrow></math>\`.
 solution:
 الفرق بين كل نقطتين متتاليتين يساوي طول الفترة الجزئية.
 

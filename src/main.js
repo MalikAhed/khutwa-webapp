@@ -27,7 +27,6 @@ import { mountProgressFeedback } from "./ui/progress-feedback.js";
 import { mountAppShell } from "./ui/app-shell.js";
 import { createRockyTour } from "./ui/rocky-tour.js";
 import { createQuestionFeedback } from "./services/question-feedback.js";
-import { getSubjectRoadmap } from "./data/subject-roadmaps.js";
 import { watchPreviewUpdates } from "./services/preview-updates.js";
 import { configureBackgroundLoading } from './app/background-loading.js';
 import { createStudentPreviewStorage, verifyStudentPreview, watchStudentPreviewSession } from "./app/student-preview.js";
@@ -72,8 +71,9 @@ if (referralRequested && referralAttribution) {
   });
 }
 const offlineAccess = createOfflineAccess({ storage:offlineStorage });
+let backendVerified = false;
 if (remoteAccounts) {
-  try { await applyServerDataReset({ allowOffline:offlineAccess.inspect().allowed }); }
+  try { backendVerified = await applyServerDataReset({ allowOffline:offlineAccess.inspect().allowed }); }
   catch (error) {
     if (navigator.onLine === false) throw Object.assign(new Error(error instanceof Error ? error.message : "Reconnect to verify offline access.", { cause:error }), { code:"offline-reconnect" });
     throw error;
@@ -99,6 +99,7 @@ const guestProgress = studentPreview ? null : createSessionProgressAdapter({
 });
 const memberProgress = studentPreview ? null : createIndexedDbProgressAdapter({ legacyStorage:browserLocalStorage(), onError:reportProgressRecovery });
 const serverProgress = remoteAccounts ? createServerProgressAdapter({local:memberProgress, onError:reportProgressRecovery, onResources:resourceStore.confirm,
+  canUpload:owner => backendVerified && !productService.isOffline() && owner === productService.getLearnerProgressOwner(),
   requiresOnlineAnswer:(_owner,key) => !productService.hasSuperAccess(key) && !((productService.getAccountType() === "subscribed" || (productService.isOffline() && productService.hasOfflineException())) && hasFreeLessonPractice(key))}) : null;
 const progressAdapterFor = (owner) => owner === "guest" ? guestProgress : owner.startsWith("account:") && serverProgress ? serverProgress : memberProgress;
 const progressStore = createSubjectProgressStore({ resourceStore, storage:previewStorage, adapter:studentPreview ? undefined : {
@@ -132,18 +133,25 @@ productService.subscribe(() => {
   const owner = productService.getLearnerProgressOwner();
   if (owner !== progressOwner) { progressOwner = owner; void progressStore.ready(owner); }
 });
-const refreshProgress = async () => {
-  if (document.hidden) return;
+async function syncCurrentAccount() {
   // Check backend continuity and identity before any outbox upload.
   if (remoteAccounts) {
     try {
-      if (!await applyServerDataReset({ allowOffline:true })) return;
+      backendVerified = await applyServerDataReset({ allowOffline:true });
+      if (!backendVerified) return;
       const restored = await productService.restoreSession();
       if (restored.status !== "signed-in") return;
-    } catch { return; }
+    } catch { backendVerified = false; return; }
   }
   await progressStore.retry(productService.getLearnerProgressOwner());
-};
+}
+// Focus, visibility and online events often arrive together on resume.
+let activeRefresh;
+function refreshProgress() {
+  if (document.hidden) return;
+  activeRefresh ??= syncCurrentAccount().finally(() => { activeRefresh = null; });
+  return activeRefresh;
+}
 document.addEventListener("visibilitychange", refreshProgress);
 window.addEventListener("online", refreshProgress);
 window.addEventListener("pageshow", refreshProgress);
@@ -212,6 +220,7 @@ const authHeader = createAuthHeader({
   courseContainer: elements.courseUnits,
   service: productService,
   progressStore,
+  onSignOutError:message => comingSoonToast.show(message),
   onExitPreview: studentPreview ? () => window.location.assign("/students") : undefined,
   onFlow: (flow) => openVisitorFlow(flow),
 });
@@ -220,7 +229,7 @@ function writeRoute(route, historyMode) {
   if (historyMode === "none") return false;
   const nextUrl = createRouteUrl(window.location.href, route);
   if (nextUrl.href === window.location.href) return false;
-  const state = { ...(window.history.state || {}), fullStackQuest: true };
+  const state = { ...window.history.state };
   const previous = readRoute(window.location.search);
   delete state.subjectMapBehind;
   if (historyMode !== "replace" && route.lesson && previous.subject === route.subject && !previous.lesson)
@@ -366,7 +375,7 @@ function selectPage(
   elements.courseUnits.dataset.page = page;
   const selection = productService.getVisitorSelection();
   const subjectMap = elements.courseUnits.querySelector(".subject-map")?.dataset;
-  if (isSubjectsPage && (page === "rated-questions" || subjectMap?.catalog !== page
+  if (isSubjectsPage && (subjectMap?.catalog !== page
     || subjectMap.path !== (selection?.path || "scientific") || subjectMap.curriculum !== (selection?.curriculum || "gaza"))) {
     renderCourseMap(elements.courseUnits, {
       ratedQuestions:page === "rated-questions",
@@ -381,14 +390,15 @@ function selectPage(
       if (operation.isCurrent() && owner === productService.getLearnerProgressOwner())
         updateRatedSubjectCards(elements.courseUnits,questionFeedback);
     };
-    const refreshRatings = () => { void questionFeedback.ready({signal:operation.signal}).then(updateRatings); };
     operation.add(questionFeedback.subscribe(updateRatings));
-    refreshRatings();
+    updateRatings();
+    void questionFeedback.ready({signal:operation.signal}).then(updateRatings);
   }
   const isCourseVisible = !elements.main.classList.contains("lesson-mode") &&
     !elements.main.classList.contains("coming-mode");
   if (historyMode === "push" && !isLearnPage && isCourseVisible)
     pathScrollPosition = window.scrollY;
+  const previous = subjectLearning.getState();
   subjectLearning.reset();
   document.title = APP_TITLE;
   const routeChanged = writeRoute({ page }, historyMode);
@@ -400,41 +410,23 @@ function selectPage(
   setViewMode();
   animateView(isSubjectsPage ? elements.courseUnits : elements.comingSoon, { animate:!isSubjectsPage });
   // Subject artwork loads in place; navigation and controls never wait for images.
-  if (
-    isSubjectsPage &&
-    (restorePath || (historyMode === "push" && routeChanged))
-  ) {
-    window.requestAnimationFrame(() =>
-      window.scrollTo({ top: isLearnPage ? pathScrollPosition : 0, behavior: "auto" }),
-    );
+  if (isSubjectsPage && (restorePath || (historyMode === "push" && routeChanged))) {
+    const opener = restorePath && previous.opener?.isConnected ? previous.opener : null;
+    const top = opener ? previous.pathScrollPosition : isLearnPage ? pathScrollPosition : 0;
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top, behavior:"instant" });
+      if (opener) opener.focus({ preventScroll:true });
+      else if (restorePath && previous.subjectId) selectedItem.focus?.({ preventScroll:true });
+    });
+    operation.add(() => window.cancelAnimationFrame(frame));
   }
 }
 
 function closeLesson() {
-  const subjectState = subjectLearning.getState();
   if (subjectLearning.returnToRoadmap()) return;
-  viewLifecycle.begin();
-  elements.main.classList.remove("lesson-mode");
-  elements.lessonView.classList.remove("is-visible");
-  setViewMode();
-  elements.lessonContent.replaceChildren();
-  elements.lessonContent.removeAttribute("aria-busy");
-  subjectLearning.reset();
-  document.title = APP_TITLE;
-  selectPage(getPageTarget(subjectState.rating ? "rated-questions" : "learn"), { historyMode:"replace" });
+  const page = subjectLearning.getState().rating ? "rated-questions" : "learn";
+  selectPage(getPageTarget(page), { historyMode:"replace", restorePath:true });
   animateView(elements.courseUnits);
-  const returnScrollPosition = subjectState.subjectId
-    ? subjectState.pathScrollPosition
-    : pathScrollPosition;
-  window.scrollTo({
-    top: returnScrollPosition,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-  });
-  const returnTarget =
-    subjectState.opener || elements.navigationItems[0];
-  window.requestAnimationFrame(() =>
-    returnTarget?.focus({ preventScroll: true }),
-  );
 }
 function applyCurrentRoute({ restorePath = false } = {}) {
   const mapExplanation = typeof pendingMapReturn === "object" ? pendingMapReturn : null;
@@ -517,7 +509,7 @@ productService.subscribe(() => {
   if (readRoute(window.location.search).subject) applyCurrentRoute();
 });
 window.history.replaceState(
-  { ...(window.history.state || {}), fullStackQuest: true },
+  window.history.state,
   "",
   createRouteUrl(window.location.href, readRoute(window.location.search)),
 );

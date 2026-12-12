@@ -54,9 +54,9 @@ export async function createContentManifest(root) {
   const uiText = [...sources.values()].map(source => source.toString()).join("\n") + await read("index.html");
   const helperMedia = new Set(media(uiText));
   helperMedia.add("assets/app/manifest.json");
-  // These names are composed at runtime by onboarding and celebration controls.
-  for (const file of assetFiles) if (/^assets\/mascot\/rocky-[^/]+\.svg$/.test(file)
-    || /^assets\/icons\/streak-fire-burning/.test(file) || /^assets\/(subjects|app)\//.test(file)) helperMedia.add(file);
+  // Onboarding below collects its rendered mascot URLs. Only include other
+  // dynamically selected families here, leaving unused artwork out of downloads.
+  for (const file of assetFiles) if (/^assets\/icons\/streak-fire-burning/.test(file) || /^assets\/(subjects|app)\//.test(file)) helperMedia.add(file);
   const onboarding = [...await graph("src/ui/visitor-flow.js"), ...media(entryMarkup() + registerMarkup() + accountCompleteMarkup())];
   const helpers = [...shell, ...helperMedia];
   const subjects = [];

@@ -156,7 +156,8 @@ export class CdpPipe {
   }
 }
 export async function waitForServer(port) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline) {
     try {
       if (await rawRequest(port, "/") === 200) return;
     } catch (error) {

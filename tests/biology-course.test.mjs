@@ -21,7 +21,10 @@ test("biology follows the Gaza packet's three units and nine chapters", () => {
   const review = roadmap.units[1].lessons[1].parts.at(-1);
   assert.equal(review.id, "u02-10-integrated-genetics");
   assert.match(review.label, /^مراجعة:/);
-  assert.equal(getSubjectCardPresentation({ id:"biology", name:"الأحياء", status:"available" }).totalCount, 1227);
+  const published = roadmap.units.flatMap(unit => unit.lessons.flatMap(lesson => lesson.parts.flatMap(part => part.questionIds)));
+  assert.equal(published.length, 1227);
+  assert.ok(published.includes("bio-q-p053-q8"), "the duplicate keeps its published ID");
+  assert.equal(getSubjectCardPresentation({ id:"biology", name:"الأحياء", status:"available" }).totalCount, 1226);
 });
 
 test("the registered biology course includes exactly the ready collection, with stable part boundaries", async () => {

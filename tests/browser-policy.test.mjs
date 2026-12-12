@@ -142,10 +142,10 @@ test('seven browser energy points are shared across accounts, with free lessons 
  await provisionOwner({databasePath:f.databasePath,username:'policy-owner',password:'Policy123'});
  const owner=await f.call('/api/auth/sign-in',{body:{identifier:'policy-owner',password:'Policy123'}});
  assert.equal(owner.status,200);
- const grant=async (subject,version)=>{
+ const grant=async (subject,version,payment='free')=>{
    const result=await f.call(`/api/owner/students/${actors[0].id}/subscription`,{cookie:owner.cookie,body:{
      action:'grant',subscriptionSubjects:[subject],version,requestId:crypto.randomUUID(),
-     duration:'permanent',payment:'free',teacherId:null,
+     duration:'permanent',payment,teacherId:null,
    }});
    assert.equal(result.status,200,JSON.stringify(result.json));
  };
@@ -161,7 +161,9 @@ test('seven browser energy points are shared across accounts, with free lessons 
  await grant('ict',1);
  for(let n=0;n<9;n++)assert.equal((await request(actors[0],answer(later,`paid-attempt-${n}`))).status,200);
  assert.equal((await request(actors[1])).json.resources.energy,0,'paid answers do not affect free accounts');
- await grant('physics',2);
+ // Free grants accumulate. An access-only edit removes ICT without
+ // changing the browser's outstanding energy usage.
+ await grant('physics',2,'access-only');
  assert.equal((await request(actors[0],answer(later,'uncovered-still-zero'))).status,429,'paid study never resets the saved free browser quota');
  const db=new DatabaseSync(f.databasePath);
  db.prepare("UPDATE browser_heart_attempts SET day='2000-01-01'").run();

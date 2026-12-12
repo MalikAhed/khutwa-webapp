@@ -1,4 +1,4 @@
-/** A locked navigation action leaves the current page and lesson intact. */
+/** Non-blocking feedback keeps the current page and lesson intact. */
 export function mountComingSoonToast(element) {
   let timer;
   function hide() {
@@ -6,11 +6,11 @@ export function mountComingSoonToast(element) {
     element.hidden = true;
   }
   return {
-    show() {
+    show(message = "قريبًا") {
       clearTimeout(timer);
-      element.textContent = "قريبًا";
+      element.textContent = message;
       element.hidden = false;
-      timer = setTimeout(hide, 2500);
+      timer = setTimeout(hide, message.length > 20 ? 6000 : 2500);
     },
   };
 }

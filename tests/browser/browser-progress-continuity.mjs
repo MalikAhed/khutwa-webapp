@@ -32,9 +32,9 @@ try {
     await page.evaluate(async owner=>{
       window.owner=owner;
       window.continuity=(await import('/src/services/server-data-reset.js')).applyServerDataReset;
-      await continuity();
+      window.verified = await continuity();
       window.local=(await import('/src/services/indexeddb-progress.js')).createIndexedDbProgressAdapter();
-      window.remote=(await import('/src/services/server-progress.js')).createServerProgressAdapter({local,onError:()=>{}});
+      window.remote=(await import('/src/services/server-progress.js')).createServerProgressAdapter({local,canUpload:id=>verified && id===owner,onError:()=>{}});
     },owner);
     return page;
   };
@@ -46,7 +46,10 @@ try {
   const confirmed=app.accountStore.students.get(account.id);
   assert.equal(confirmed.questionsSolved,1);
   await context.setOffline(true);
-  await page.evaluate(async update=>{await remote.update(update);await remote.sync(owner);},answer('pending-through-release',questions[1],false));
+  await page.evaluate(async update=>{await remote.update(update);},answer('pending-through-release',questions[1],false));
+  await assert.rejects(page.evaluate(()=>remote.sync(owner)), /Failed to fetch/, 'disconnect before the tab notices must preserve the outbox');
+  assert.equal(await page.evaluate(async()=>window.verified=await continuity({allowOffline:true})),false);
+  await page.evaluate(()=>remote.sync(owner));
   assert.equal(await page.evaluate(()=>local.pending(owner).then(rows=>rows.length)),1);
   await context.close(); context=null;
   await app.close(); app=await start(port); await app.listen();

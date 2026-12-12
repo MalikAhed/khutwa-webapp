@@ -23,11 +23,14 @@ function setCheckAction(button, label, state, text, disabled = button.disabled) 
   label.textContent = text;
 }
 
+function resultPath(correct) {
+  return correct ? "m10.5 20.8 6.2 6.2 13-14" : "m12.5 12.5 15 15m0-15-15 15";
+}
+
 function compactResult(copy, correct) {
-  const path = correct ? "m10.5 20.8 6.2 6.2 13-14" : "m12.5 12.5 15 15m0-15-15 15";
   const modifier = correct ? "correct" : "wrong";
   const label = correct ? copy.excellent : copy.wrongAnswer;
-  return `<span class="level-result-icon level-result-icon--${modifier}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${path}"/></svg></span><span class="level-result-copy"><strong>${escapeHtml(label)}</strong></span>`;
+  return `<span class="level-result-icon level-result-icon--${modifier}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${resultPath(correct)}"/></svg></span><span class="level-result-copy"><strong>${escapeHtml(label)}</strong></span>`;
 }
 
 /** Mount the published multiple-choice card inside the lesson journey. */
@@ -144,8 +147,13 @@ export function renderQuestion(container, { definition, onBack, onContinue, onAn
       }
       answers.forEach((answer) => {
         answer.setAttribute("aria-disabled", "true");
-        answer.classList.toggle("is-correct", answer.dataset.correct === "true");
-        answer.classList.toggle("is-wrong", answer === selectedAnswer && !isCorrect);
+        const correct = answer.dataset.correct === "true";
+        if (!correct && answer !== selectedAnswer) return;
+        answer.classList.add(correct ? "is-correct" : "is-wrong");
+        // The choice letter remains part of the button's accessible name.
+        const label = correct ? copy.correctAnswer : copy.wrongAnswer;
+        answer.firstElementChild.insertAdjacentHTML("beforeend",
+          `<svg class="lesson-answer-result" viewBox="0 0 40 40" aria-hidden="true"><path d="${resultPath(correct)}"/></svg><span class="visually-hidden"> ${escapeHtml(label)}</span>`);
       });
       feedback.className = `level-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
       feedback.classList.toggle("level-feedback--quiet",!QUESTION_RESULT_LABELS_ENABLED);
@@ -153,6 +161,21 @@ export function renderQuestion(container, { definition, onBack, onContinue, onAn
       else feedback.textContent = isCorrect ? copy.excellent : copy.wrongAnswer;
       setCheckAction(checkButton, checkLabel, CHECK_ACTION.CONTINUE, copy.continue);
       ratingPanel.hidden = false;
+      // Let the rating panel and scroll cue settle without moving focus away from Continue.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (signal.aborted) return;
+        const correct = container.querySelector(".lesson-answer.is-correct");
+        if (!correct) return;
+        const surface = container.querySelector(".level-layout-task");
+        const bounds = surface.getBoundingClientRect();
+        const cue = container.querySelector("[data-content-scroll]:not([hidden])");
+        const bottom = Math.min(bounds.bottom, ratingPanel.getBoundingClientRect().top, cue?.getBoundingClientRect().top ?? Infinity);
+        const item = correct.getBoundingClientRect();
+        if (item.top < bounds.top || item.bottom > bottom) {
+          const offset = item.top - bounds.top - Math.max(0, (bottom - bounds.top - item.height) / 2);
+          surface.scrollBy({ top:offset / (Number(getComputedStyle(surface).zoom) || 1) });
+        }
+      }));
       if (isCorrect) triggerPinata(signal);
     } catch {
       if (!signal.aborted) block("تعذّر تأكيد الإجابة. اتصل بالإنترنت وحاول مجددًا.");

@@ -13,37 +13,43 @@ const runtimeExtensions = new Set([".js", ".mjs", ".css", ".html", ".json", ".pn
 const compressBrotli = promisify(brotliCompress);
 const compressGzip = promisify(gzip);
 
-async function includeRuntimeFile(source, lessonImages) {
+async function includeRuntimeFile(source, referencedImages) {
   if (source === path.join(root, "src/server")) return false;
   if ((await stat(source)).isDirectory()) return true;
   const name = path.basename(source);
-  if (source.startsWith(path.join(root, "assets/lessons") + path.sep)
-    && /\.(?:svg|webp|png|jpe?g)$/.test(name) && !lessonImages.has(name)) return false;
+  if (["lessons", "illustrations", "mascot", "icons"].some(folder => source.startsWith(path.join(root, "assets", folder) + path.sep))
+    && /\.(?:svg|webp|png|jpe?g)$/.test(name) && !referencedImages.has(name)) return false;
   // Coverage ledgers and crop provenance are authoring evidence, not runtime data.
   if (path.extname(source) === ".json" && source !== path.join(root, "assets/app/manifest.json")) return false;
   if ([".nojekyll", "SOURCES.md"].includes(name) || /(?:^|-)OFL\.txt$/.test(name)) return true;
   return runtimeExtensions.has(path.extname(name)) && !name.endsWith(".scene.json");
 }
 
-export async function packageApp({ server = false, backendCatalog } = {}) {
-  const contentManifest = await createContentManifest(root);
-  const lessonImages = new Set([...contentManifest.onboarding, ...contentManifest.helpers,
+export async function createRuntimeFileFilter(contentManifest) {
+  const referencedImages = new Set([...contentManifest.onboarding, ...contentManifest.helpers,
     ...contentManifest.lessons.flatMap(lesson => [...lesson.first, ...lesson.files])].map(file => path.basename(file)));
-  // Old open lessons can still request the JPEG after the WebP conversion.
-  lessonImages.add("classified-p127-nic.jpg");
+  // Keep the old JPEG and heart icon available to earlier open tabs.
+  referencedImages.add("classified-p127-nic.jpg");
+  referencedImages.add("nav-heart.svg");
   // Retain source references too: hidden/legacy lessons may be outside the download catalog.
   const sourceFiles = ["index.html", ...(await readdir(path.join(root, "src"), { recursive:true }))
     .filter(file => /\.(?:js|mjs|css|html)$/.test(file)).map(file => `src/${file}`)];
   for (const file of sourceFiles) {
     const source = await readFile(path.join(root, file), "utf8");
-    for (const [name] of source.matchAll(/[a-zA-Z0-9_-]+\.(?:svg|webp|png|jpe?g)\b/g)) lessonImages.add(name);
+    for (const [name] of source.matchAll(/(?<![\w-])[\w-]+\.(?:svg|webp|png|jpe?g)\b/g)) referencedImages.add(name);
   }
+  return source => includeRuntimeFile(source, referencedImages);
+}
+
+export async function packageApp({ server = false, backendCatalog } = {}) {
+  const contentManifest = await createContentManifest(root);
+  const filter = await createRuntimeFileFilter(contentManifest);
   const outputDirectory = server ? path.join(root, "_server") : previewDirectory;
   await rm(outputDirectory, { recursive:true, force:true });
   await mkdir(outputDirectory, { recursive:true });
   for (const entry of ["src", "assets", ".nojekyll", "apple-touch-icon.png"]) {
     await cp(path.join(root, entry), path.join(outputDirectory, entry), {
-      recursive:true, filter:source => includeRuntimeFile(source, lessonImages),
+      recursive:true, filter,
     });
   }
   const mode = server ? "http" : "fixture";
@@ -87,8 +93,10 @@ export async function packageApp({ server = false, backendCatalog } = {}) {
       if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
       const file = path.join(entry.parentPath, entry.name);
       const source = await readFile(file);
-      if (source.length < 1024) continue;
-      const brotli = await compressBrotli(source, { params:{ [constants.BROTLI_PARAM_QUALITY]:11 } });
+      // The Node host compresses small modules on demand. Reserve both
+      // prebuilt encodings for large banks where that work is expensive.
+      if (source.length < 32 * 1024) continue;
+      const brotli = await compressBrotli(source, { params:{ [constants.BROTLI_PARAM_QUALITY]:8 } });
       const gzipped = await compressGzip(source, { level:9 });
       if (brotli.length < source.length) await writeFile(`${file}.br`, brotli);
       if (gzipped.length < source.length) await writeFile(`${file}.gz`, gzipped);

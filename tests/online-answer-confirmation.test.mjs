@@ -51,3 +51,40 @@ test("paid-account answers still commit offline and retain their pending synchro
   await result.whenSynced;
   assert.equal(pending.size, 1);
 });
+
+test("queued answers wait for a verified account, including during an account switch", async () => {
+  const owner = "account:1", pending = new Map(), sent = [];
+  let verifiedOwner = null;
+  const local = {
+    importAcknowledged:async () => true,
+    enqueue:async update => pending.set(update.id, update),
+    pending:async () => [...pending.values()],
+    snapshot:async () => ({ records:new Map(), pending:[...pending.values()] }),
+    confirm:async (_owner, _records, id) => { if (id) pending.delete(id); },
+    close() {},
+  };
+  const adapter = createServerProgressAdapter({
+    local, canUpload:id => verifiedOwner === id,
+    fetchImpl:async (_url, options) => {
+      if (options.body) {
+        sent.push(JSON.parse(options.body).id);
+        if (sent.length === 1) verifiedOwner = "account:2";
+      }
+      return { ok:true, json:async () => ({ accountId:"1", records:[] }) };
+    },
+  });
+  for (const id of ["a","b"]) await adapter.update({ id, type:"answer", value:{
+    ownerId:owner, subjectId:"ict", lessonId:"database-management", partId:"access-basics", stepId:"exam-p09-q1-1", correct:false,
+  } });
+  await adapter.sync(owner);
+  assert.deepEqual(sent, []);
+  assert.equal(pending.size, 2);
+  verifiedOwner = owner;
+  await assert.rejects(adapter.sync(owner), /account verification/);
+  assert.deepEqual(sent, ["a"]);
+  assert.deepEqual([...pending.keys()], ["b"]);
+  verifiedOwner = owner;
+  await adapter.sync(owner);
+  assert.deepEqual(sent, ["a","b"]);
+  assert.equal(pending.size, 0);
+});

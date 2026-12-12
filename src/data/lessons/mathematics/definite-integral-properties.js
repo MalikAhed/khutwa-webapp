@@ -280,7 +280,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 دون حساب التكامل، بيّن أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msubsup><mo>∫</mo><mn dir="ltr">٠</mn><mn dir="ltr">٥</mn></msubsup><mfrac><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">س</mi></mrow><mrow><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>+</mo><mn dir="ltr">٤</mn></mrow></mfrac><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow><mo>≥</mo><mn dir="ltr">٠</mn></mrow></math>\`.
 final-answer:
-**التكامل غير سالب.** المكامل غير سالب على الفترة [٠، ٥].
+**التكامل غير سالب.** المكامل غير سالب على الفترة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mn dir="ltr">٠</mn><mo>،</mo><mn dir="ltr">٥</mn><mo>]</mo></mrow></math>\`.
 solution:
 
 
@@ -317,7 +317,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 بدون إجراء عملية التكامل، بيّن أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msubsup><mo>∫</mo><mn dir="ltr">١</mn><mn dir="ltr">٢</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>−</mo><mn dir="ltr">١</mn></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow><mo>≤</mo><mrow><msubsup><mo>∫</mo><mn dir="ltr">١</mn><mn dir="ltr">٢</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi><mo>+</mo><mn dir="ltr">٢</mn></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow></mrow></math>\`.
 final-answer:
-**المتباينة صحيحة.** على [١، ٢] يكون \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mi>س</mi><mn>٢</mn></msup><mo>−</mo><mn>١</mn><mo>≤</mo><mn>٢</mn><mi>س</mi><mo>+</mo><mn>٢</mn></mrow></math>\`، فتُحفظ المتباينة بالتكامل.
+**المتباينة صحيحة.** على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mn dir="ltr">١</mn><mo>،</mo><mn dir="ltr">٢</mn><mo>]</mo></mrow></math>\` يكون \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mi>س</mi><mn>٢</mn></msup><mo>−</mo><mn>١</mn><mo>≤</mo><mn>٢</mn><mi>س</mi><mo>+</mo><mn>٢</mn></mrow></math>\`، فتُحفظ المتباينة بالتكامل.
 solution:
 نقارن المكاملين على الفترة نفسها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo stretchy="true" fence="true">[</mo><mn dir="ltr">١</mn><mo>،</mo><mn dir="ltr">٢</mn><mo stretchy="true" fence="true">]</mo></mrow></math>\`، من دون حساب التكامل.
 
@@ -582,7 +582,7 @@ body:
 final-answer:
 **الإجابة النهائية:**
 
-\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn>١٢</mn></mrow></math>\`؛ **تتغير قاعدة الاقتران عند س = ٢.**
+\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn>١٢</mn></mrow></math>\`؛ **تتغير قاعدة الاقتران عند \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mo>=</mo><mn dir="ltr">٢</mn></mrow></math>\`.**
 solution:
  تتغير قاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ق</mi></math>\` عند \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\`؛ لذلك نقسم الفترة هناك ونستعمل قاعدة كل جزء.
 
@@ -949,7 +949,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 بدون حساب قيمة التكامل أثبت أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msubsup><mo>∫</mo><mn dir="ltr">١</mn><mn dir="ltr">٢</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>+</mo><mn dir="ltr">٢</mn></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow><mo>≥</mo><mrow><msubsup><mo>∫</mo><mn dir="ltr">١</mn><mn dir="ltr">٢</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi><mo>−</mo><mn dir="ltr">١</mn></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow></mrow></math>\`.
 final-answer:
-**المتباينة صحيحة.** فرق المكامل الأول والثاني \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mrow><mo>(</mo><mi>س</mi><mo>−</mo><mn>١</mn><mo>)</mo></mrow><mn>٢</mn></msup><mo>+</mo><mn>٢</mn><mo>&gt;</mo><mn>٠</mn></mrow></math>\` على [١، ٢].
+**المتباينة صحيحة.** فرق المكامل الأول والثاني \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mrow><mo>(</mo><mi>س</mi><mo>−</mo><mn>١</mn><mo>)</mo></mrow><mn>٢</mn></msup><mo>+</mo><mn>٢</mn><mo>&gt;</mo><mn>٠</mn></mrow></math>\` على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mn dir="ltr">١</mn><mo>،</mo><mn dir="ltr">٢</mn><mo>]</mo></mrow></math>\`.
 solution:
  نطرح المكامل الثاني من الأول، ثم نكمل المربع بإضافة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١</mn></math>\` وطرحه داخل التعبير.
 
@@ -984,7 +984,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 بدون حساب قيمة التكامل أثبت أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msubsup><mo>∫</mo><mn dir="ltr">٢</mn><mn dir="ltr">٣</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>+</mo><mn dir="ltr">٢</mn></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow><mo>≥</mo><mn dir="ltr">٠</mn></mrow></math>\`.
 final-answer:
-**التكامل موجب.** المكامل س² + ٢ موجب على [٢، ٣].
+**التكامل موجب.** المكامل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>+</mo><mn dir="ltr">٢</mn></mrow></math>\` موجب على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>[</mo><mn dir="ltr">٢</mn><mo>،</mo><mn dir="ltr">٣</mn><mo>]</mo></mrow></math>\`.
 solution:
 
 
@@ -1813,7 +1813,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أثبت أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٠</mn><mo>≤</mo><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn dir="ltr">٢</mn></mrow><mn dir="ltr">٢</mn></msubsup><msqrt><mrow><mn dir="ltr">٤</mn><mo>−</mo><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup></mrow></msqrt><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi></mrow><mo>≤</mo><mn dir="ltr">٨</mn></mrow></math>\`.
 final-answer:
-**الحد الأدنى: ٠، والحد الأعلى: ٨.** المكامل بين ٠ و٢ على فترة طولها ٤.
+**الحد الأدنى: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٠</mn></math>\`، والحد الأعلى: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٨</mn></math>\`.** المكامل بين \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٠</mn></math>\` و\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` على فترة طولها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\`.
 solution:
 المطلوب حصر التكامل بين \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٠</mn></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٨</mn></math>\`. نستخدم مقارنة الاقتران باقترانين ثابتين يسهل تكاملهما.
 
@@ -4585,7 +4585,7 @@ final-answer:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>−</mo><mn>١٢</mn></mrow></math>\`
 solution:
 
-نفصل تكاملي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` س وتكامل الثابت \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\`، وننقل تكاملي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ك</mi></math>\` إلى طرف واحد.
+نفصل تكاملي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` وتكامل الثابت \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\`، وننقل تكاملي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ك</mi></math>\` إلى طرف واحد.
 نحسب الجزءين المعروفين.
 
 
@@ -5229,7 +5229,7 @@ body:
 
 final-answer:
 - **م =** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mfrac><mn>٧</mn><mn>٢</mn></mfrac></mrow></math>\`
-- **ن = −١.**
+- **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ن</mi><mo>=</mo><mo>−</mo><mn dir="ltr">١</mn></mrow></math>\`.**
 solution:
 متباينة القيمة المطلقة تعني أن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ق</mi></math>\` تبعد عن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` مسافة لا تزيد على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١</mn></math>\`.
 
@@ -5409,10 +5409,10 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 إذا علمت أن \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>∫</mo><mrow><mo stretchy="true">(</mo><mrow><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٣</mn></mrow></msup><msup><mtext dir="rtl">هـ</mtext><mrow><mi mathvariant="normal">س</mi></mrow></msup></mrow><mo stretchy="true">)</mo></mrow><mi mathvariant="normal">د</mi><mi mathvariant="normal">س</mi><mo>=</mo><mi mathvariant="normal">أ</mi><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٣</mn></mrow></msup><msup><mtext dir="rtl">هـ</mtext><mrow><mi mathvariant="normal">س</mi></mrow></msup><mo>+</mo><mi mathvariant="normal">ب</mi><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٢</mn></mrow></msup><msup><mtext dir="rtl">هـ</mtext><mrow><mi mathvariant="normal">س</mi></mrow></msup><mo>+</mo><mi mathvariant="normal">ج</mi><mi mathvariant="normal">س</mi><msup><mtext dir="rtl">هـ</mtext><mrow><mi mathvariant="normal">س</mi></mrow></msup><mo>+</mo><mi mathvariant="normal">د</mi><msup><mtext dir="rtl">هـ</mtext><mrow><mi mathvariant="normal">س</mi></mrow></msup><mo>+</mo><mi mathvariant="normal">ك</mi></mrow></math>\`. ما قيمة كل من الثوابت \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mo>،</mo><mi mathvariant="normal">ب</mi><mo>،</mo><mi mathvariant="normal">ج</mi><mo>،</mo><mi mathvariant="normal">د</mi></mrow></math>\`؟
 final-answer:
-- **أ = ١.**
-- **ب = −٣.**
-- **ج = ٦.**
-- **د = −٦.**
+- **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mo>=</mo><mn dir="ltr">١</mn></mrow></math>\`.**
+- **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mo>=</mo><mo>−</mo><mn dir="ltr">٣</mn></mrow></math>\`.**
+- **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ج</mi><mo>=</mo><mn dir="ltr">٦</mn></mrow></math>\`.**
+- **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">د</mi><mo>=</mo><mo>−</mo><mn dir="ltr">٦</mn></mrow></math>\`.**
 solution:
 
 نشتق الأصل المعطى بقاعدة الضرب. إذا كان \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` كثير الحدود بين القوسين، فإن مشتقة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mi mathvariant="normal">هـ</mi><mi mathvariant="normal">س</mi></msup><mi mathvariant="normal">ب</mi></mrow></math>\` هي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msup><mi mathvariant="normal">هـ</mi><mi mathvariant="normal">س</mi></msup><mrow><mo stretchy="true" fence="true">(</mo><mrow><mi mathvariant="normal">ب</mi><mo>+</mo><msup><mi mathvariant="normal">ب</mi><mo>′</mo></msup></mrow><mo stretchy="true" fence="true">)</mo></mrow></mrow></math>\`.

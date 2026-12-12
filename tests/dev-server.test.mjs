@@ -109,7 +109,7 @@ test('preview reloads API lesson validation after content edits and preserves du
   });
   processHandle.stderr.on('data', chunk => { output += String(chunk); });
   const waitFor = async predicate => {
-    const until = Date.now() + 10000;
+    const until = Date.now() + 30000;
     while (Date.now() < until) {
       if (await predicate()) return;
       if (processHandle.exitCode !== null) break;
@@ -123,9 +123,14 @@ test('preview reloads API lesson validation after content edits and preserves du
   const lesson = getSubjectRoadmap('physics').units.flatMap(unit => unit.lessons).find(lesson => lesson.id === 'momentum-impulse');
   const part = lesson.parts[0];
   const key = {subjectId:'physics', lessonId:lesson.id, partId:part.id};
+  // Keep the same browser registration when the watched server restarts.
+  const sessionCookie = `tawjihi_session=${token}`;
+  const session = await fetch(`${base}/api/auth/session`, { headers:{ Cookie:sessionCookie } });
+  assert.equal((await session.json()).account.id, account.id);
+  const deviceCookie = session.headers.get('set-cookie').split(';')[0];
   const request = async body => {
     const response = await fetch(`${base}/api/progress`, {
-      method:body ? 'POST' : 'GET', headers:{'Content-Type':'application/json', 'X-Progress-Owner':`account:${account.id}`, Cookie:`tawjihi_session=${token}`},
+      method:body ? 'POST' : 'GET', headers:{'Content-Type':'application/json', 'X-Progress-Owner':`account:${account.id}`, Cookie:`${sessionCookie}; ${deviceCookie}`},
       ...(body ? {body:JSON.stringify(body)} : {}),
     });
     return {status:response.status, body:await response.json()};

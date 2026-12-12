@@ -9,7 +9,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 عددان موجبان مجموعهما \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦٠</mn></math>\`، جد العددين إذا كان حاصل ضربهما أكبر ما يمكن.
 final-answer:
-**العددان: ٣٠ و٣٠.**
+**العددان: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣٠</mn></math>\` و\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣٠</mn></math>\`.**
 solution:
 نسمي العدد الأول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، فيكون الآخر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٦٠</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\`. كلاهما موجب، لذا \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٠</mn><mo>&lt;</mo><mi mathvariant="normal">س</mi></mrow><mo>&lt;</mo><mn dir="ltr">٦٠</mn></mrow></math>\`. نريد تكبير حاصل ضربهما.
 
@@ -64,7 +64,7 @@ body:
 
 ![صندوق بقاعدة مربعة وضلع س وارتفاع ص](assets/lessons/mathematics/source-crops/u2-book-p054-ex2.webp)
 final-answer:
-**أبعاد الصندوق: ٢ دسم × ٢ دسم × ٢ دسم.**
+**أبعاد الصندوق: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` دسم × \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` دسم × \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` دسم.**
 solution:
 ![الشكل الأصلي](assets/lessons/mathematics/source-crops/u2-book-p054-ex2.webp)
 
@@ -284,7 +284,7 @@ body:
 
 ![المستطيل الأصلي وعليه رمزا الطول والعرض](assets/lessons/mathematics/source-crops/math-book-p055-ex4-figure.webp)
 final-answer:
-**أقل محيط: ١٦ سم.**
+**أقل محيط: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٦</mn></math>\` سم.**
 solution:
 ![الشكل الأصلي](assets/lessons/mathematics/source-crops/math-book-p055-ex4-figure.webp)
 
@@ -399,7 +399,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 يريد رجل عمل حديقة مستطيلة الشكل في أرضه وذلك بإحاطتها بسياج. فإذا كان لديه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٨٠</mn></math>\` مترًا من الأسلاك، فما مساحة أكبر حديقة يمكن للرجل إحاطتها؟
 final-answer:
-**أكبر مساحة: ٤٠٠ م².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤٠٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">م</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 نفرض الطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` مترًا والعرض \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\` مترًا. السياج يحيط بالأضلاع الأربعة، فيساوي محيط المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٨٠</mn><mi mathvariant="normal">م</mi></mrow></math>\`.
 
@@ -504,8 +504,8 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 مقلمة على شكل أسطوانة دائرية قائمة مفتوحة من أعلى، سعتها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">١٩٢</mn><mi mathvariant="normal">π</mi></mrow><mrow><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٣</mn></mrow></msup></mrow></mrow></math>\`. إذا كان سعر كل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١</mn><mrow><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow></math>\` من البلاستيك المستخدم لصنع القاعدة يعادل ثلاثة أمثال سعر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١</mn><mrow><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow></math>\` من البلاستيك المستخدم لصنع الجوانب، جد أبعاد المقلمة ذات الأقل تكلفة.
 final-answer:
-- **نصف القطر: ٤ سم.**
-- **الارتفاع: ١٢ سم.**
+- **نصف القطر: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم.**
+- **الارتفاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` سم.**
 solution:
 نفرض نصف القطر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم والارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` سم، وكلاهما موجب. حجم الأسطوانة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">π</mi><mrow><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow><mi mathvariant="normal">ع</mi></mrow><mo>=</mo><mrow><mn dir="ltr">١٩٢</mn><mi mathvariant="normal">π</mi></mrow></mrow></math>\`.
 
@@ -831,7 +831,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد حجم أكبر أسطوانة دائرية قائمة يمكن وضعها داخل مخروط دائري قائم ارتفاعه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` سم، ونصف قطر قاعدته \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم.
 final-answer:
-**الحجم الأكبر:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">٢٥٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٩</mn></mfrac></math>\` سم³.
+**الحجم الأكبر:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">٢٥٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٩</mn></mfrac></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.
 solution:
 نفرض ارتفاع الأسطوانة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` سم ونصف قطرها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم. في المقطع الرأسي للمخروط، تتشابه المثلثات؛ تتناسب أنصاف الأقطار مع البعد من رأس المخروط.
 
@@ -912,7 +912,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">جـ</mi></mrow><mi mathvariant="normal">د</mi></mrow></math>\` مستطيل عرضه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mo>=</mo><mn dir="ltr">٨</mn></mrow></math>\` سم وطوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">جـ</mi></mrow><mo>=</mo><mn dir="ltr">١٠</mn></mrow></math>\` سم. \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">م</mi></math>\` نقطة على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\` بحيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">م</mi></mrow><mo>=</mo><mi mathvariant="normal">س</mi></mrow></math>\` سم، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ن</mi></math>\` نقطة على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">جـ</mi></mrow></math>\` بحيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">ن</mi><mi mathvariant="normal">جـ</mi></mrow><mo>=</mo><mfrac><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">س</mi></mrow><mn dir="ltr">٢</mn></mfrac></mrow></math>\` سم. جد قيمة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` بحيث تكون مساحة المثلث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">م</mi><mi mathvariant="normal">ن</mi></mrow><mi mathvariant="normal">جـ</mi></mrow></math>\` أكبر ما يمكن.
 final-answer:
-**قيمة س: ٤ سم.**
+**قيمة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم.**
 solution:
 قاعدة المثلث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ن</mi><mi mathvariant="normal">ج</mi></mrow></math>\` طولها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">س</mi></mrow><mn dir="ltr">٢</mn></mfrac></math>\`، وارتفاعه العمودي عنها هو \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">م</mi></mrow><mo>=</mo><mrow><mn dir="ltr">٨</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></mrow></math>\`. من وقوع النقطتين على الضلعين: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mo>≥</mo><mn dir="ltr">٠</mn></mrow></math>\`، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mo>≤</mo><mn dir="ltr">٨</mn></mrow></math>\`، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mfrac><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">س</mi></mrow><mn dir="ltr">٢</mn></mfrac><mo>≤</mo><mn dir="ltr">١٠</mn></mrow></math>\`؛ فيكون \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٠</mn><mo>≤</mo><mi mathvariant="normal">س</mi></mrow><mo>≤</mo><mfrac><mn dir="ltr">٢٠</mn><mn dir="ltr">٣</mn></mfrac></mrow></math>\`.
 
@@ -991,7 +991,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 سلك طوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٨</mn></math>\` سم صنع منه مثلثان، كل منهما متساوي الأضلاع. ما طول ضلع كل من المثلثين ليكون مجموع مساحتيهما أصغر ما يمكن؟
 final-answer:
-**طول ضلع كل مثلث: ٣ سم.**
+**طول ضلع كل مثلث: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣</mn></math>\` سم.**
 solution:
 المعطى سلك \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٨</mn></math>\` سم لصنع مثلثين متساويي الأضلاع. نريد طول ضلعيهما بحيث يكون مجموع المساحتين أصغرمايمكن.
 
@@ -1182,7 +1182,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 ثني سلك طوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` سم ليكون مثلثًا متساوي الساقين. جد أطوال أضلاع المثلث التي تجعل مساحته أكبر ما يمكن.
 final-answer:
-**أطوال الأضلاع: ٤ سم، ٤ سم، ٤ سم.**
+**أطوال الأضلاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم.**
 solution:
 نفرض نصف القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم، فيكون طول القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi></mrow></math>\`. من المحيط \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\`، يكون طول كل ساق \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٦</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\`.
 
@@ -1339,7 +1339,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أوجد مساحة أكبر مستطيل يمكن رسمه في الربع الأول، بحيث يقع رأسان من رؤوسه على محور السينات، أما الرأسان الآخران: فإحداهما يقع على المستقيم \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mrow><mn dir="ltr">٢٠</mn><mi mathvariant="normal">س</mi></mrow></mrow></math>\`، والآخر على المستقيم \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mrow><mn dir="ltr">٤٢</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></mrow></math>\`.
 final-answer:
-**أكبر مساحة: ٤٢٠ وحدة مربعة.**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤٢٠</mn></math>\` وحدة مربعة.**
 solution:
 نفرض ارتفاع المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`. من المستقيم \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mrow><mn dir="ltr">٢٠</mn><mi mathvariant="normal">س</mi></mrow></mrow></math>\` يكون \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` للرأس العلوي الأيسر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mi mathvariant="normal">ص</mi><mn dir="ltr">٢٠</mn></mfrac></math>\`، ومن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mrow><mn dir="ltr">٤٢</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></mrow></math>\` يكون \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` للرأس الأيمن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٢</mn><mo>−</mo><mi mathvariant="normal">ص</mi></mrow></math>\`.
 
@@ -1515,7 +1515,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد مساحة أكبر مستطيل يمكن وضعه داخل مثلث متساوي الساقين، طول قاعدته \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` سم وارتفاعه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٠</mn></math>\` سم، بحيث ينطبق أحد أضلاعه على قاعدة المثلث، ويقع الرأسان الآخران على ساقي المثلث.
 final-answer:
-**أكبر مساحة: ٣٠ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 نفرض ارتفاع المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٠</mn><mo>&lt;</mo><mi mathvariant="normal">س</mi></mrow><mo>&lt;</mo><mn dir="ltr">١٠</mn></mrow></math>\`. من تشابه المثلث الصغير فوق المستطيل مع المثلث الأصلي، نسبة العرض إلى \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` تساوي نسبة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٠</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\` إلى \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٠</mn></math>\`.
 
@@ -1600,7 +1600,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أوجد مساحة أكبر مستطيل يمكن رسمه داخل دائرة نصف قطرها \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٠</mn></mrow></math>\` سم.
 final-answer:
-**أكبر مساحة: ٢٠٠ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢٠٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 نفرض نصفي ضلعي المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`، وكلاهما موجب. قطر المستطيل قطر للدائرة، فيعطي فيثاغورس \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow><mo>+</mo><mrow><msup><mi mathvariant="normal">ص</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow><mo>=</mo><mn dir="ltr">١٠٠</mn></mrow></math>\`.
 
@@ -1675,7 +1675,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 مثلث متساوي الساقين محيطه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٨</mn></mrow></math>\` سم، أوجد أطوال أضلاعه عندما تكون مساحته أكبر ما يمكن.
 final-answer:
-**أطوال الأضلاع: ٦ سم، ٦ سم، ٦ سم.**
+**أطوال الأضلاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` سم، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` سم، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` سم.**
 solution:
 نفرض نصف القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم. طول القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi></mrow></math>\`، وكل ساق \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٩</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\` لأن المحيط \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٨</mn></math>\`. الارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` ينصف القاعدة؛ نطبق فيثاغورس.
 
@@ -1809,7 +1809,7 @@ body:
 جد بعدي المستطيل ذي أكبر مساحة في الربع الأول، إذا كان رأسا قاعدته على محور السينات ورأساه العلويان على المنحنى \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mn dir="ltr">٤</mn><mi mathvariant="normal">س</mi><mo>−</mo><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup><mo>+</mo><mn dir="ltr">٢</mn></mrow></math>\`، وكانت أضلاعه موازية لمحوري الإحداثيات.
 final-answer:
 - **العرض:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢</mn><msqrt><mn dir="ltr">٢</mn></msqrt></mrow></math>\` وحدة طول.
-- **الارتفاع: ٤ وحدات طول.**
+- **الارتفاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` وحدات طول.**
 solution:
 نكتب المنحنى حول محور تماثله بإكمال المربع؛ لأن الرأسين العلويين لهما الارتفاع نفسه.
 
@@ -2116,8 +2116,8 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 يراد صنع وعاء معدني على هيئة أسطوانة دائرية قائمة مفتوحة من أعلى سعتها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mn dir="ltr">٨١</mn><mo>π</mo></mrow></mrow><mrow><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٣</mn></mrow></msup></mrow></mrow></math>\`، فإذا كانت تكلفة المواد المستعملة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣</mn></mrow></math>\` دنانير لكل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></math>\` من قاعدة الأسطوانة، وديناراً واحداً لكل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mi mathvariant="normal">سم</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></math>\` من سطحها الجانبي، جد أبعاد الأسطوانة التي تجعل تكاليف صنعها أقل ما يمكن.
 final-answer:
-- **نصف القطر: ٣ سم.**
-- **الارتفاع: ٩ سم.**
+- **نصف القطر: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣</mn></math>\` سم.**
+- **الارتفاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٩</mn></math>\` سم.**
 solution:
 نفرض نصف القطر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم والارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` سم، وكلاهما موجب. الحجم \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">π</mi><mrow><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow><mi mathvariant="normal">ع</mi></mrow><mo>=</mo><mrow><mn dir="ltr">٨١</mn><mi mathvariant="normal">π</mi></mrow></mrow></math>\`، فيحدد الارتفاع.
 
@@ -2490,7 +2490,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أوجد باستخدام التفاضل أكبر حجم للشكل الناتج من دوران المستطيل محيطه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٦٠</mn></mrow></math>\` سم دورة كاملة حول أحد أضلاعه.
 final-answer:
-**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٠٠٠</mn><mi mathvariant="normal">π</mi></mrow></math>\` سم³.
+**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٠٠٠</mn><mi mathvariant="normal">π</mi></mrow></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.
 solution:
 دوران المستطيل حول ضلع يصنع أسطوانة؛ هذا الضلع ارتفاعها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\`، والآخر نصف قطرها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`. من المحيط \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦٠</mn></math>\` سم:
 
@@ -2713,8 +2713,8 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 سلك طوله \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٥٦</mn></mrow></math>\` سم قسم إلى جزأين، صنع من أحدهما مربع ومن الآخر مستطيل طوله يساوي \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣</mn></mrow></math>\` أمثال عرضه، ما أبعاد المربع والمستطيل ليكون مجموع مساحتيهما أقل ما يمكن؟
 final-answer:
-- **المربع: ٦ سم × ٦ سم.**
-- **المستطيل: ٤ سم × ١٢ سم.**
+- **المربع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` سم × \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` سم.**
+- **المستطيل: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\` سم × \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٢</mn></math>\` سم.**
 solution:
 نفرض ضلع المربع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم، وعرض المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\` سم، وطوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">ص</mi></mrow></math>\`. السلك مجموع المحيطين.
 
@@ -2930,7 +2930,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أرض مستطيلة الشكل رؤوسها \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ج</mi></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">د</mi></math>\` تتكون من حديقة مستطيلة الشكل مساحتها \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣٢٠٠</mn></mrow></math>\` متر مربع محاطة بأرصفة عرض كل من الرصيفين \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ج</mi><mi mathvariant="normal">د</mi></mrow></math>\` يساوي \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn></mrow></math>\` متر، وعرض كل من الرصيفين على الضلعين الآخرين \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢</mn></mrow></math>\` متر. أوجد أقل مساحة ممكنة لقطعة الأرض.
 final-answer:
-**أقل مساحة للأرض: ٣٨٧٢ م².**
+**أقل مساحة للأرض: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣٨٧٢</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">م</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 نفرض بعدي الحديقة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\` مترًا، حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">س</mi><mi mathvariant="normal">ص</mi></mrow><mo>=</mo><mn dir="ltr">٣٢٠٠</mn></mrow></math>\`. نختار \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` في اتجاه الرصيفين ذوي العرض \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\`، فتزيده الأرصفة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٤</mn></math>\`، وتزيد \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\` بمقدار \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٨</mn></math>\`.
 
@@ -3053,7 +3053,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 شبه منحرف فيه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٣</mn></mrow></math>\` أضلاع متساوية في الطول وطول كل منها \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٦</mn></mrow></math>\` سم، جد أكبر مساحة ممكنة لشبه المنحرف.
 final-answer:
-**أكبر مساحة:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢٧</mn><msqrt><mn dir="ltr">٣</mn></msqrt></mrow></math>\` سم².
+**أكبر مساحة:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢٧</mn><msqrt><mn dir="ltr">٣</mn></msqrt></mrow></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.
 solution:
 نفرض أولًا أن القاعدة ذات الطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\` هي الصغرى، والساقان طول كل منهما \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦</mn></math>\`. نسمي إسقاط كل ساق على اتجاه القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم؛ القاعدة الأخرى \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٦</mn><mo>+</mo><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi></mrow></mrow></math>\`، والارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\`. بفيثاغورس:
 
@@ -3136,7 +3136,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow></math>\` مثلث قائم الزاوية في \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\`، ومتساوي الساقين، وطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ج</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">١٢</mn></mrow></mrow></mrow></math>\` سم. ما مساحة أكبر مستطيل يمكن رسمه داخل المثلث بحيث ينطبق أحد أضلاعه على الوتر \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ج</mi></mrow></math>\`، ويقع الرأسان الآخران على ضلعي القائمة؟
 final-answer:
-**أكبر مساحة: ١٨ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٨</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 في المثلث القائم متساوي الساقين، إذا كان طول الساق \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ل</mi></math>\`، يعطي فيثاغورس \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٢</mn><mrow><msup><mi mathvariant="normal">ل</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow><mo>=</mo><mrow><mn dir="ltr">١</mn><mrow><msup><mn mathvariant="normal">٢</mn><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow></mrow></mrow></math>\`، أي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><msup><mi mathvariant="normal">ل</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></mrow><mo>=</mo><mn dir="ltr">٧٢</mn></mrow></math>\`.
 
@@ -3215,7 +3215,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أوجد حجم أكبر مخروط دائري قائم طول راسمه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msqrt><mrow><mn dir="ltr">١٢</mn></mrow></msqrt></mrow></math>\` سم.
 final-answer:
-**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">١٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٣</mn></mfrac></math>\` سم³.
+**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">١٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٣</mn></mfrac></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.
 solution:
 نفرض ارتفاع المخروط \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` سم ونصف قطره نق سم. الراسم طوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msqrt><mn dir="ltr">١٢</mn></msqrt></math>\` وهو وتر المثلث القائم في المقطع المحوري؛ لذا بفيثاغورس:
 
@@ -3292,7 +3292,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد أكبر مساحة ممكنة لمستطيل يمكن رسمه داخل دائرة طول نصف قطرها \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn></mrow></math>\` سم، بحيث يقع أحد أضلاعه على قطر الدائرة ورأساه الآخران على الدائرة.
 final-answer:
-**أكبر مساحة: ١٦ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٦</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
  المثلث من مركز الدائرة إلى أحد الرأسين قائم؛ بفيثاغورس:
 
@@ -3504,7 +3504,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 سلك طوله \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٢٠</mn></mrow></math>\` سم، تم قطعه إلى أجزاء لتشكيل حواف (أحرف) صندوق على شكل متوازي مستطيلات قاعدته مربعة الشكل. ما أكبر حجم ذلك الصندوق؟
 final-answer:
-**أكبر حجم: ١٠٠٠ سم³.**
+**أكبر حجم: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٠٠٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.**
 solution:
 
 
@@ -3583,7 +3583,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 ما مساحة أكبر مستطيل يمكن رسمه داخل دائرة طول نصف قطرها يساوي \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٥</mn></mrow></math>\` سم؟
 final-answer:
-**أكبر مساحة: ٥٠ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٥٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
  أي نصفه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`. المثلث من مركز الدائرة إلى أحد الرأسين قائم؛ بفيثاغورس:
 
@@ -3682,7 +3682,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 ما مساحة أكبر مستطيل يمكن إحاطته بسياج طوله \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mn dir="ltr">١٦</mn></mrow></mrow><mi mathvariant="normal">م</mi></mrow></math>\`؟
 final-answer:
-**أكبر مساحة: ١٦ م².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٦</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">م</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 
 
@@ -3761,8 +3761,8 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 يراد إنشاء خزان على شكل متوازي مستطيلات قاعدته مربعة الشكل ومفتوح من الأعلى بتكلفة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٨</mn></mrow></math>\` ديناراً، فإذا كانت تكلفة المتر المربع من القاعدة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٦</mn></mrow></math>\` ديناراً، وتكلفة المتر المربع من الجوانب \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn></mrow></math>\` دنانير، أوجد أبعاد الخزان بحيث تكون سعته أكبر ما يمكن.
 final-answer:
-- **القاعدة: ١ م × ١ م.**
-- **الارتفاع: ٢ م.**
+- **القاعدة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١</mn></math>\` م × \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١</mn></math>\` م.**
+- **الارتفاع: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` م.**
 solution:
 نفرض ضلع القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mi mathvariant="normal">م</mi></mrow></math>\` والارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ع</mi><mi mathvariant="normal">م</mi></mrow></math>\`. مساحة القاعدة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mi mathvariant="normal">س</mi><mrow><mn dir="ltr">٢</mn></mrow></msup></math>\`، ومساحة الجوانب الأربعة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٤</mn><mi mathvariant="normal">س</mi></mrow><mi mathvariant="normal">ع</mi></mrow></math>\`. نجمع تكلفتها وفق السعرين.
 
@@ -3849,9 +3849,9 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow><mi mathvariant="normal">د</mi></mrow></math>\` شبه منحرف متساوي الساقين محيطه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٠</mn></mrow></math>\` سم وقياس الزاوية \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٦٠</mn><mo>°</mo></mrow></mrow></mrow></math>\`. احسب أطوال أضلاعه التي تجعل مساحته أكبر ما يمكن؟
 final-answer:
-- **الساقان أب وجد: ١٠ سم لكل منهما.**
-- **القاعدة أد: ٥ سم.**
-- **القاعدة بج: ١٥ سم.**
+- **الساقان أب وجد: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٠</mn></math>\` سم لكل منهما.**
+- **القاعدة أد: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٥</mn></math>\` سم.**
+- **القاعدة بج: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">١٥</mn></math>\` سم.**
 solution:
 نفرض طول كل ساق \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، وطول القاعدة الصغرى \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`، بوحدة السم. إسقاط الساق الأفقي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">س</mi><mrow><mi mathvariant="normal">جتا</mi><mo>⁡</mo><mn dir="ltr">٦٠</mn></mrow></mrow><mo>=</mo><mfrac><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></mfrac></mrow></math>\`، والارتفاع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">س</mi><mrow><mi mathvariant="normal">جا</mi><mo>⁡</mo><mn dir="ltr">٦٠</mn></mrow></mrow><mo>=</mo><mfrac><msqrt><mrow><mn dir="ltr">٣</mn><mi mathvariant="normal">س</mi></mrow></msqrt><mn dir="ltr">٢</mn></mfrac></mrow></math>\`.
 
@@ -3956,7 +3956,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow></math>\` مثلث قائم الزاوية في \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\`، طول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٤</mn></mrow></mrow></mrow></math>\`، وطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٣</mn></mrow></mrow></mrow></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">د</mi></math>\` نقطة على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">هـ</mi></math>\` نقطة على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ج</mi></mrow></math>\`، و نقطة على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow></math>\`. جد أبعاد المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">هـ</mi></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">د</mi></mrow></math>\` التي تكون عندها مساحة المستطيل أكبر ما يمكن.
 final-answer:
-**بعدا المستطيل:** ٢ و\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mn dir="ltr">٣</mn><mn dir="ltr">٢</mn></mfrac></math>\` بوحدة الطول المستعملة.
+**بعدا المستطيل:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢</mn></math>\` و\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mn dir="ltr">٣</mn><mn dir="ltr">٢</mn></mfrac></math>\` بوحدة الطول المستعملة.
 solution:
 نفرض بعدي المستطيل على ضلعي القائمة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`، بوحدة طول السؤال. تشابه المثلثات يعطي نسبة الجزء المستهلك من كل ضلع.
 
@@ -4049,7 +4049,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\` قطر في دائرة طوله \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn></mrow></math>\` سم، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ج</mi></math>\` نقطة تبدأ حركتها من \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` على محيط الدائرة باتجاه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\`. أوجد قياس الزاوية \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` بحيث تكون مساحة المثلث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow></math>\` أكبر ما يمكن.
 final-answer:
-**قياس الزاوية ب:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mi mathvariant="normal">π</mi><mn dir="ltr">٤</mn></mfrac></math>\` راديان (**٤٥°**).
+**قياس الزاوية ب:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mi mathvariant="normal">π</mi><mn dir="ltr">٤</mn></mfrac></math>\` راديان (**\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤٥</mn><mo>°</mo></mrow></math>\`**).
 solution:
 
 
@@ -4094,7 +4094,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد أكبر حجم لمخروط دائري قائم يمكن رسمه داخل مخروط دائري قائم آخر نصف قطر قاعدته \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn></mrow></math>\` سم وارتفاعه \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١٢</mn></mrow></math>\` سم، بحيث ينطبق رأس المخروط الداخلي مع مركز قاعدة المخروط الخارجي.
 final-answer:
-**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">٢٥٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٢٧</mn></mfrac></math>\` سم³.
+**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mn dir="ltr">٢٥٦</mn><mi mathvariant="normal">π</mi></mrow><mn dir="ltr">٢٧</mn></mfrac></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.
 solution:
 نفرض ارتفاع المخروط الداخلي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ع</mi></math>\` ونصف قطره \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mn dir="ltr">٠</mn><mo>&lt;</mo><mi mathvariant="normal">ع</mi></mrow><mo>&lt;</mo><mn dir="ltr">١٢</mn></mrow></math>\`. في مقطع المخروط الخارجي تتشابه المثلثات، فينخفض نصف القطر مع الارتفاع.
 
@@ -4173,7 +4173,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد مساحة أكبر مستطيل يمكن رسمه داخل شبه المنحرف \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mi mathvariant="normal">ج</mi></mrow><mi mathvariant="normal">د</mi></mrow></math>\` الذي فيه \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">د</mi></mrow></math>\` يوازي \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow></math>\`، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\` عمودي على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow></math>\`، حيث طول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٣٠</mn></mrow></mrow></mrow></math>\` سم، وطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">د</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٢٠</mn></mrow></mrow></mrow></math>\` سم، وطول \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow><mrow><mrow><mo>=</mo><mn dir="ltr">٥٠</mn></mrow></mrow></mrow></math>\` سم، بحيث يقع أحد أضلاعه على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\`، والضلع الآخر على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mi mathvariant="normal">ج</mi></mrow></math>\`، ورأسه الرابع على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ج</mi><mi mathvariant="normal">د</mi></mrow></math>\`؟
 final-answer:
-**أكبر مساحة: ٦٢٥ سم².**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٦٢٥</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 نضع \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ب</mi><mo>=</mo><mrow><mo stretchy="true" fence="true">(</mo><mn dir="ltr">٠</mn><mo>،</mo><mn dir="ltr">٠</mn><mo stretchy="true" fence="true">)</mo></mrow></mrow></math>\`، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mo>=</mo><mrow><mo stretchy="true" fence="true">(</mo><mn dir="ltr">٠</mn><mo>،</mo><mn dir="ltr">٣٠</mn><mo stretchy="true" fence="true">)</mo></mrow></mrow></math>\`. بما أن القاعدتين أفقيتان، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ج</mi><mo>=</mo><mrow><mo stretchy="true" fence="true">(</mo><mn dir="ltr">٥٠</mn><mo>،</mo><mn dir="ltr">٠</mn><mo stretchy="true" fence="true">)</mo></mrow></mrow></math>\`، و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">د</mi><mo>=</mo><mrow><mo stretchy="true" fence="true">(</mo><mn dir="ltr">٢٠</mn><mo>،</mo><mn dir="ltr">٣٠</mn><mo stretchy="true" fence="true">)</mo></mrow></mrow></math>\`. رأس المستطيل الرابع يقع على \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ج</mi><mi mathvariant="normal">د</mi></mrow></math>\`.
 
@@ -4270,7 +4270,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 تتحرك النقطة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mrow><mrow><mrow><mo stretchy="true">(</mo><mrow><mi mathvariant="normal">س</mi><mo>،</mo><mi mathvariant="normal">ص</mi></mrow><mo stretchy="true">)</mo></mrow></mrow></mrow></mrow></math>\` على منحنى الاقتران \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ق</mi><mrow><mo stretchy="true">(</mo><mrow><mi mathvariant="normal">س</mi></mrow><mo stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mn dir="ltr">١</mn></mrow><mrow><mi mathvariant="normal">س</mi></mrow></mfrac></mrow></math>\`، \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mo>&gt;</mo><mn dir="ltr">٠</mn></mrow></math>\`، ورسم منها عمودان \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ج</mi></mrow></math>\` على محوري السينات والصادات على الترتيب. جد بعدي المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">أ</mi><mi mathvariant="normal">ب</mi></mrow></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ج</mi></math>\`، حيث و نقطة الأصل، لتكون محيطه أقل ما يمكن.
 final-answer:
-**بعدا المستطيل: ١ × ١ بوحدة الطول المستعملة.**
+**بعدا المستطيل: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">١</mn><mo>×</mo><mn dir="ltr">١</mn></mrow></math>\` بوحدة الطول المستعملة.**
 solution:
 إسقاط النقطة على المحورين يعطي بعدي المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mfrac><mn dir="ltr">١</mn><mi mathvariant="normal">س</mi></mfrac></mrow></math>\`، حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">س</mi><mo>&gt;</mo><mn dir="ltr">٠</mn></mrow></math>\`. المحيط ضعف مجموع البعدين.
 
@@ -4337,7 +4337,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\`، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` نقطتان ماديتان، حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\` تقع شرق \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` والمسافة الأفقية بينهما \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mn dir="ltr">٢٨</mn></mrow></mrow><mi mathvariant="normal">م</mi></mrow></math>\`. فإذا انطلقت النقطة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\` إلى الشمال بسرعة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mrow><mrow><mn dir="ltr">٢</mn></mrow></mrow><mi mathvariant="normal">م</mi></mrow><mi mathvariant="normal">ث</mi></mfrac></math>\`، وبعد \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mrow><mrow><mn dir="ltr">٢</mn></mrow></mrow><mi mathvariant="normal">ث</mi></mrow></math>\` انطلقت النقطة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ب</mi></math>\` إلى الشرق بسرعة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mrow><mrow><mrow><mn dir="ltr">٤</mn></mrow></mrow><mi mathvariant="normal">م</mi></mrow><mi mathvariant="normal">ث</mi></mfrac></math>\`، جد الزمن الذي تكون فيه المسافة بين النقطتين أقل ما يمكن؟
 final-answer:
-**الزمن: ٧٫٢ ثانية من انطلاق أ**، أي **٥٫٢ ثانية من انطلاق ب**.
+**الزمن: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٧٫٢</mn></math>\` ثانية من انطلاق أ**، أي **\`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٥٫٢</mn></math>\` ثانية من انطلاق ب**.
 solution:
 نقيس الزمن \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ن</mi></math>\` بالثواني من بدء حركة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">أ</mi></math>\`. نريد أقل مسافة في جميع الأزمنة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ن</mi><mo>≥</mo><mn dir="ltr">٠</mn></mrow></math>\`، فنفصل المرحلتين.
 
@@ -4466,7 +4466,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 داخل المنطقة المثلثة المحدودة بالمستقيمين \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi></mrow></math>\`، \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mn dir="ltr">٦</mn><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\`، ومحور السينات، يُرسم مثلث قاعدته أفقية وطرفاها على المستقيمين، ورأسه الثالث على القطعة المحصورة بين تقاطعيهما مع محور السينات. أوجد أكبر مساحة ممكنة لهذا المثلث.
 final-answer:
-**أكبر مساحة: ٣ وحدات مربعة.**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣</mn></math>\` وحدات مربعة.**
 solution:
 نختار ارتفاع القاعدة فوق محور السينات \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ت</mi></math>\`. عند هذا الارتفاع نوجد موضعي طرفي القاعدة بالتعويض في المستقيمين.
 
@@ -4600,7 +4600,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جسيم يسير في خط مستقيم وفقاً للعلاقة \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mi mathvariant="normal">ف</mi><mrow><mo stretchy="true">(</mo><mrow><mi mathvariant="normal">ن</mi></mrow><mo stretchy="true">)</mo></mrow><mo>=</mo><msup><mi mathvariant="normal">ن</mi><mn dir="ltr">٤</mn></msup><mo>−</mo><mn dir="ltr">١٢</mn><msup><mi mathvariant="normal">ن</mi><mn dir="ltr">٣</mn></msup><mo>+</mo><mn dir="ltr">٨</mn><msup><mi mathvariant="normal">ن</mi><mn dir="ltr">٢</mn></msup><mo>−</mo><mn dir="ltr">٦</mn><mi mathvariant="normal">ن</mi><mo>+</mo><mn dir="ltr">٥</mn></mrow></math>\` حيث \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ف</mi></math>\` المسافة بالأمتار، \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ن</mi></math>\` الزمن بالثواني. أوجد أقل تسارع ممكن لهذا الجسم.
 final-answer:
-**أقل تسارع:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>−</mo><mn dir="ltr">٩٢</mn></mrow></math>\` م/ث².
+**أقل تسارع:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>−</mo><mn dir="ltr">٩٢</mn></mrow></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mfrac><mtext dir="rtl">م</mtext><msup><mtext dir="rtl">ث</mtext><mn dir="ltr">٢</mn></msup></mfrac></math>\`.
 solution:
 السرعة مشتقة الموقع بالنسبة إلى الزمن، والتسارع مشتقة السرعة. نشتق العلاقة مرتين.
 
@@ -4661,7 +4661,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 أوجد حجم أكبر أسطوانة دائرية قائمة يمكن رسمها داخل كرة نصف قطرها \`mathml:<math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><msqrt><mrow><mn dir="ltr">٣</mn></mrow></msqrt></mrow></math>\` سم.
 final-answer:
-**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn><mi mathvariant="normal">π</mi></mrow></math>\` سم³.
+**أكبر حجم:** \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٤</mn><mi mathvariant="normal">π</mi></mrow></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">سم</mtext><mn dir="ltr">٣</mn></msup></math>\`.
 solution:
 نفرض نصف ارتفاع الأسطوانة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\` سم، ونصف قطر قاعدتها نق. مقطع يمر بمحور الأسطوانة يعطي مثلثًا قائمًا وتره نصف قطر الكرة \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msqrt><mn dir="ltr">٣</mn></msqrt></math>\`.
 
@@ -4758,7 +4758,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 لدى مزارع \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn dir="ltr">٣٦٠</mn></mrow></math>\` مترًا من السلك، يريد بها إحاطة ست حظائر مستطيلة متطابقة متلاصقة مرتبة في صفين وثلاثة أعمدة، مع تسوير الحد الخارجي وجميع الفواصل الداخلية. كل فاصل مشترك يُحسب مرة واحدة. ما أكبر مساحة كلية للحظائر؟
 final-answer:
-**أكبر مساحة كلية: ٢٧٠٠ م².**
+**أكبر مساحة كلية: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٢٧٠٠</mn></math>\` \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><msup><mtext dir="rtl">م</mtext><mn dir="ltr">٢</mn></msup></math>\`.**
 solution:
 لنرمز لطول المستطيل الخارجي الأفقي ب \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، ولعرضه الرأسي ب \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">ص</mi></math>\`. نعد أطوال السلك أولًا وفق التخطيط المحدد.
 
@@ -4979,7 +4979,7 @@ body:
 
 ![المستطيل بين المنحنى والمستقيم الأفقي على الشبكة الإحداثية الأصلية](assets/lessons/curriculum-evidence/ff7ae0ce21ec04efcb2e.webp)
 final-answer:
-**أكبر مساحة: ٣٢ وحدة مربعة.**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٣٢</mn></math>\` وحدة مربعة.**
 solution:
 ![الشكل الأصلي](assets/lessons/curriculum-evidence/ff7ae0ce21ec04efcb2e.webp)
 
@@ -5068,7 +5068,7 @@ answer-label: الإجابة والشرح من المجموعة المصححة
 body:
 جد مساحة أكبر مستطيل أضلاعه موازية للمحورين ومحـصور داخل المنطقة بين المنحنيين \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup></mrow></math>\`، \`mathml: <math dir="rtl" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ص</mi><mo>=</mo><mn dir="ltr">٦</mn><mo>−</mo><msup><mi mathvariant="normal">س</mi><mn dir="ltr">٢</mn></msup></mrow></math>\`، بحيث يقع رأساه السفليان على الأول ورأساه العلويان على الثاني.
 final-answer:
-**أكبر مساحة: ٨ وحدات مربعة.**
+**أكبر مساحة: \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mn dir="ltr">٨</mn></math>\` وحدات مربعة.**
 solution:
 الرأسان السفليان لهما الارتفاع نفسه؛ لذلك يكون إحداثياهما السينيان \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mo>−</mo><mi mathvariant="normal">س</mi></mrow></math>\` و \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mi mathvariant="normal">س</mi></math>\`، وكذلك الرأسان العلويان. عرض المستطيل \`mathml: <math xmlns="http://www.w3.org/1998/Math/MathML" dir="rtl"><mrow><mn dir="ltr">٢</mn><mi mathvariant="normal">س</mi></mrow></math>\`.
 

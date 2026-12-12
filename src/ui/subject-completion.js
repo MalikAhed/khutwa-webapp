@@ -2,7 +2,7 @@ import { prefersReducedMotion } from "../lib/dom.js";
 import { preloadImages } from "./media-ready.js";
 import { formatArabicCount } from "./learner-format.js";
 import { renderCompletionLevel, animateCompletionLevel } from "./xp-level.js";
-import { renderLevelUp } from "./level-up.js";
+import { mountLevelUp, renderLevelUp } from "./level-up.js";
 import { mountDailyStreakSequence } from "./daily-streak.js";
 
 let celebrationPlayback = 0;
@@ -32,7 +32,7 @@ function celebrationMascotSource() {
 
 export function renderSubjectCompletion(title, outcome) {
   const { xpGain = 0, progress = 0, totalParts = 0, elapsedSeconds = null } = outcome;
-  const displayedXp = xpGain;
+  const displayedXp = Math.max(0, Math.floor(xpGain));
   const lessonShare = outcome.lessonShare ?? (totalParts > 0 ? Math.round(100 / totalParts) : null);
   const showAccuracy = !outcome.demoMode && (outcome.sessionEnded || outcome.accuracy !== undefined);
   const score = showAccuracy ? outcome.accuracy : lessonShare;
@@ -126,29 +126,60 @@ function formatAnimatedGain(value, format) {
   return String(rounded);
 }
 
+// A late receipt can change the level after the first transfer. Update the
+// existing summary without replaying the animation or moving keyboard focus.
+function refreshCompletionLevel(root, outcome) {
+  const level = root.querySelector(".completion-level");
+  if (!level || !outcome) return;
+  const gain = Math.max(0, Math.floor(outcome.xpGain || 0));
+  if (Number(level.dataset.xpTotal) === (outcome.levelTotalXp ?? outcome.totalXp) &&
+      Number(level.dataset.xpGain) === gain) return;
+  const template = document.createElement("template");
+  template.innerHTML = renderCompletionLevel(outcome);
+  const updated = template.content.firstElementChild;
+  Object.assign(level.dataset, updated.dataset);
+  level.replaceChildren(...updated.childNodes);
+  const xp = root.querySelector(".subject-gain--xp [data-gain-count]");
+  xp.textContent = xp.dataset.gainCount = level.dataset.xpGain;
+  const badge = renderLevelUp(outcome);
+  if (badge) {
+    if (!root.querySelector("[data-level-up]")) root.querySelector(".subject-completion-scene").insertAdjacentHTML("beforeend", badge);
+    mountLevelUp(root).show(Number(level.querySelector("[data-level-number]").textContent), false);
+  } else {
+    root.querySelector("[data-level-up]")?.remove();
+    root.querySelector("[data-level-up-announcement]")?.remove();
+  }
+}
+
 // All values are visual interpolation of an already computed outcome; no rewards are written here.
-export function animateSubjectCompletion(container) {
+export function animateSubjectCompletion(container, pendingOutcome) {
   const root = container.querySelector(".subject-completion");
   if (!root) return () => {};
   const xpLabel = root.querySelector(".subject-gain--xp > span");
+  const xp = root.querySelector(".subject-gain--xp [data-gain-count]");
+  const earnedLabel = xpLabel?.textContent;
+  let disposed = false;
+  let xpComplete = false;
   const finishTransfer = () => {
-    if (xpLabel) xpLabel.textContent = "تمّت الإضافة";
+    if (xpComplete || disposed) return;
+    xpComplete = true;
+    if (xpLabel) xpLabel.textContent = earnedLabel;
+    if (xp) xp.textContent = xp.dataset.gainCount;
+    pendingOutcome?.then(outcome => {
+      if (!disposed && container.contains(root)) refreshCompletionLevel(root, outcome);
+    });
   };
   if (prefersReducedMotion()) {
-    const xp = root.querySelector(".subject-gain--xp [data-gain-count]");
-    if (xp) xp.textContent = "0";
-    finishTransfer();
     root.dataset.animationState = "complete";
-    return animateCompletionLevel(root, () => {}, () => {});
+    const stop = animateCompletionLevel(root, () => {}, finishTransfer);
+    return () => { disposed = true; stop(); };
   }
   const rocky = root.querySelector(".subject-completion-rocky");
   const motionPreference = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
   let idleTimer;
-  let disposed = false;
   let stopXp = () => {};
-  let xpComplete = false;
   let counters = [];
   // The Studio happy-jump clip settles at 3300 ms, then the existing idle loops.
   const startIdleTimer = () => {
@@ -165,11 +196,10 @@ export function animateSubjectCompletion(container) {
     rocky?.removeEventListener("load", startIdleTimer);
     if (rocky) rocky.src = "assets/mascot/rocky-standing-still-reduced.svg";
     counters.forEach(({ element, to, format, isXp }) => {
-      element.textContent = formatAnimatedGain(isXp ? 0 : to, format);
+      if (!isXp) element.textContent = formatAnimatedGain(to, format);
     });
     stopXp();
     finishTransfer();
-    xpComplete = true;
   };
   if (rocky?.complete && rocky.naturalWidth) startIdleTimer();
   else rocky?.addEventListener("load", startIdleTimer, { once: true });
@@ -193,7 +223,7 @@ export function animateSubjectCompletion(container) {
     if (disposed || motionPreference.matches || !xpCounter) return;
     if (xpLabel) xpLabel.textContent = "نقل XP";
     xpCounter.element.textContent = formatAnimatedGain(xpCounter.to - value, xpCounter.format);
-  }, () => { xpComplete = true; finishTransfer(); });
+  }, finishTransfer);
   root.dataset.animationState = "running";
   let frame;
   const started = performance.now();

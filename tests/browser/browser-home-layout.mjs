@@ -194,18 +194,21 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor, onEvent }) => {
   })()`);
   for (const card of evidence.colors) {
     assert.equal(card.background, expectedFills[card.name], `${card.name}: the subject uses its reference palette`);
-    assert.equal(card.color, "rgb(255, 255, 255)", `${card.name}: colored cards retain the requested white text`);
+    if (card.name !== "level" && card.name !== "streak")
+      assert.equal(card.color, "rgb(255, 255, 255)", `${card.name}: subject card label color`);
   }
   evidence.contrast = await evaluate(`(() => {
     const channel=value=>{value/=255;return value<=.04045?value/12.92:((value+.055)/1.055)**2.4};
     const luminance=color=>{const values=color.match(/[\\d.]+/g).slice(0,3).map(Number).map(channel);return values[0]*.2126+values[1]*.7152+values[2]*.0722};
-    return ['.subject-card[data-subject=ict] h2','.subject-card__progress-count','.dashboard-stat--streak .dashboard-stat__heading>span'].map(selector=>{
+    return ['.subject-card[data-subject=ict] h2','.subject-card__progress-count','.dashboard-stat--streak .dashboard-stat__heading>span','.dashboard-stat--level .dashboard-stat__heading>span'].map(selector=>{
       const element=document.querySelector(selector),color=getComputedStyle(element).color;
       let parent=element,background;while(parent){background=getComputedStyle(parent).backgroundColor;if(background!=='rgba(0, 0, 0, 0)'&&background!=='transparent')break;parent=parent.parentElement;}
       const a=luminance(color),b=luminance(background);return {selector,color,background,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
     });
   })()`);
-  // Record contrast honestly: the user explicitly chose the original bright fills with white text.
+  for (const {selector,ratio} of evidence.contrast.filter(item => item.selector.startsWith('.dashboard-stat'))) {
+    assert.ok(ratio >= 4.5, `${selector} contrast is ${ratio}`);
+  }
 
   for (const width of [320,761,1280]) {
     await viewport(width);

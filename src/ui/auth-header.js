@@ -1,7 +1,7 @@
 import { CORRECT_ANSWER_GEM_REWARD } from "../domain/learner-resources.js";
 import { readRoute } from '../app/route.js';
 
-export function createAuthHeader({ guest, member, label, flowButtons, signOutButton, courseContainer, service, progressStore, resourceStore, onFlow, onExitPreview }) {
+export function createAuthHeader({ guest, member, label, flowButtons, signOutButton, onSignOutError, courseContainer, service, progressStore, resourceStore, onFlow, onExitPreview }) {
   if (!guest || !member || !label || !signOutButton || !courseContainer || !service || !onFlow) throw new TypeError("auth header dependencies are required");
   const controller = new AbortController();
   const { signal } = controller;
@@ -39,7 +39,9 @@ export function createAuthHeader({ guest, member, label, flowButtons, signOutBut
       closeProfile();
       update();
     } catch {
-      if (status?.isConnected) status.textContent = 'تعذّر تسجيل الخروج. اتصل بالإنترنت وحاول مجددًا.';
+      const message = 'تعذّر تسجيل الخروج. اتصل بالإنترنت وحاول مجددًا.';
+      if (card?.open && status) status.textContent = message;
+      else onSignOutError?.(message);
     } finally {
       signingOut = false;
       signOutButton.disabled = false;

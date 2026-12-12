@@ -43,6 +43,7 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
     assert.equal(await evaluate("location.search"), route, "summary keeps the lesson URL until the learner leaves");
   };
   const gain = selector => evaluate(`Number(document.querySelector('${selector} [data-gain-count]')?.dataset.gainCount)`);
+  const visibleXp = () => evaluate("Number(document.querySelector('.subject-gain--xp [data-gain-count]').textContent)");
   await open();
   const firstId = await evaluate("document.querySelector('[data-live-authored-step]').dataset.lessonStep");
   const expectedXp = await evaluate(`import('/src/domain/question-rewards.js').then(({getQuestionXp})=>getQuestionXp({subjectId:'ict',stepId:${JSON.stringify(firstId)}}))`);
@@ -64,6 +65,7 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
   assert.equal(await evaluate("summaryResources.get(summaryOwner).gems"),207,'the reward increases the spendable balance');
   assert.equal(await evaluate("fetch('/api/progress',{headers:{'X-Progress-Owner':summaryOwner}}).then(response=>response.json()).then(data=>data.resources.gems)"),207,'the API retains the credited gems');
   await waitFor("document.querySelector('.subject-completion').dataset.animationState === 'complete'");
+  assert.equal(await visibleXp(), expectedXp, "earned XP remains visible after the transfer");
   for(const [width,height] of [[390,844],[320,568],[1440,900]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
     const layout=await evaluate(`(()=>{
@@ -94,6 +96,7 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
   assert.equal(await evaluate("Boolean(document.querySelector('.subject-completion--result'))"), false, "an empty session exits without a completion screen");
 
   // Written answers count toward accuracy, including a save still in flight.
+  await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await evaluate(`(async()=>{
     summaryLifecycle.clear();
     const {renderAuthoredInteractiveLesson}=await import('/src/ui/lesson/authored.js');
@@ -101,8 +104,12 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
     const step={id:'written-session',type:'exam-question',title:'سؤال',content:{body:'سؤال',finalAnswer:'حل',solution:'حل'}};
     window.stopWrittenCheck=renderAuthoredInteractiveLesson(document.querySelector('#lesson-content'),'جلسة',{title:'جلسة',locale:'ar'},[step,{...step,id:'written-next'}],{
       isLessonPart:true,
-      onAnswer:({correct})=>new Promise(resolve=>{window.writtenSaving=true;setTimeout(()=>{window.writtenSaved=true;window.writtenXp=correct?7:0;resolve({status:'saved'});},120);}),
-      getCompletionOutcome:()=>({xpGain:writtenXp,totalXp:writtenXp})
+      onAnswer:({correct})=>new Promise(resolve=>{
+        window.writtenSaving=true;
+        const whenSynced=new Promise(confirm=>{window.confirmSummary=()=>{window.writtenXp+=7;confirm({});};});
+        setTimeout(()=>{window.writtenSaved=true;window.writtenXp=correct?7:0;resolve({status:'saved',whenSynced});},120);
+      }),
+      getCompletionOutcome:()=>({xpGain:writtenXp,totalXp:90+writtenXp})
     });
   })()`);
   await waitFor("document.querySelector('[data-exam-card]')");
@@ -112,7 +119,15 @@ await withBrowserPage(async ({ base, send, evaluate, waitFor }) => {
   await waitFor("document.querySelector('.subject-completion--result') && !document.querySelector('.media-pending')");
   assert.equal(await gain('.subject-gain--accuracy'),100,"written self checks contribute to session accuracy");
   assert.equal(await gain('.subject-gain--xp'),7);
+  assert.equal(await visibleXp(),7,"reduced motion shows earned XP immediately");
   assert.equal(await evaluate('writtenSaved'),true,'summary waits for an in-flight answer save');
+  await evaluate("document.querySelector('[data-authored-review]').focus();confirmSummary()");
+  await waitFor("document.querySelector('[data-level-caption]').textContent==='4 / 100 XP'");
+  assert.equal(await gain('.subject-gain--xp'),14);
+  assert.equal(await visibleXp(),14,"the confirmation updates both the tile and the level");
+  assert.equal(await evaluate("document.querySelector('[data-level-up-number]').textContent"),"2");
+  assert.equal(await evaluate("document.querySelector('.completion-level [role=progressbar]').getAttribute('aria-valuenow')"),"4");
+  assert.equal(await evaluate("document.activeElement.matches('[data-authored-review]')"),true,"late XP preserves the active control");
   await evaluate(`(async()=>{
     stopWrittenCheck();
     const {renderAuthoredInteractiveLesson}=await import('/src/ui/lesson/authored.js');

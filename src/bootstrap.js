@@ -147,4 +147,7 @@ async function start() {
     }, error?.code === "account-unavailable" ? error.message : error?.code === "offline-reconnect" ? "تعذّر الاتصال بخدمة الحساب. أعد المحاولة؛ إجاباتك المحفوظة على هذا الجهاز باقية." : undefined);
   }
 }
+// A module's load event can fire even if one of its dependencies threw.
+// Signal that startup has reached its own retry handler.
+document.body.dataset.startup = "loading";
 void start();

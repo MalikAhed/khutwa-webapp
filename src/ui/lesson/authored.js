@@ -288,14 +288,21 @@ export function renderAuthoredInteractiveLesson(
       sessionElapsed = Math.floor(activeElapsedMs / 1000);
     }
     resultVisible = true;
+    let pendingOutcome;
     {
       // Only visited questions are completed; a display filter never solves hidden questions.
       const saving = announce(!sessionEnded);
       if (saving?.then || pendingAnswers.length) {
         destroyStep(); destroyStep=()=>{};
         container.innerHTML='<p class="app-loading" role="status">جارٍ حفظ تقدّمك…</p>';
-        await Promise.all([...pendingAnswers, saving]);
+        const receipts = await Promise.all([...pendingAnswers, saving]);
         if(signal.aborted) return;
+        // The summary can open as soon as local saves finish. Reuse the
+        // existing remote confirmations without delaying offline learners.
+        const confirmations = receipts.map(receipt => receipt?.whenSynced).filter(Boolean);
+        if (isLessonPart && !demoMode && confirmations.length) {
+          pendingOutcome = Promise.allSettled(confirmations).then(() => signal.aborted ? null : getCompletionOutcome?.());
+        }
       }
     }
     const outcome = { ...getCompletionOutcome?.(), demoMode, sessionEnded, accuracy: answerCount ? Math.round(correctCount / answerCount * 100) : null, perfect:answerCount > 0 && correctCount === answerCount, answerCount, bestAnswerRun, elapsedSeconds: sessionElapsed };
@@ -386,7 +393,7 @@ export function renderAuthoredInteractiveLesson(
           onLessonEvent?.({ type:"complete" });
           stopAnimation =
             isLessonPart && outcome
-              ? animateSubjectCompletion(container)
+              ? animateSubjectCompletion(container, pendingOutcome)
               : () => {};
           focusHost();
         },

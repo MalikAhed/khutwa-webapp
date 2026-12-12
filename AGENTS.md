@@ -3,7 +3,7 @@
 ## Start here
 
 - Main repo: `https://github.com/MalikAhed/khutwa-webapp`; live site: `https://khutwaa.pages.dev`.
-- Canonical checkout on this machine: `/home/malikabuallatta/experiment-app/khutwa-app`. The sibling `learn/` is a preserved legacy checkout, not the deployment source. Never reset or delete its unpublished work.
+- Canonical checkout on this machine: `/home/malikabuallatta/khutwa-app/khutwa-app`. The sibling `learn/` is a preserved legacy checkout, not the deployment source. Never reset or delete its unpublished work.
 - `npm run dev` serves this checkout at `127.0.0.1:4173` using real Cloudflare accounts, as explicitly requested by Malik. `localhost:4173` redirects there to isolate old test progress. Do not switch back to fake/local accounts unless requested. Use `dev:local` or isolated databases for automated tests; never use live student accounts in test suites.
 - Read only the relevant row in `docs/ARCHITECTURE.md`: `npm run --silent map -- <topic>`. Read product/authoring docs only when the task needs them. Do not inventory all lessons, archives or generated files.
 - English chat; preserve Arabic/RTL in the app. Do not use or create skills unless requested. Keep updates brief and act without repeated permission questions for already authorized work.

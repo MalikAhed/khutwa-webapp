@@ -24,6 +24,13 @@ test("every mathematics question and worked solution uses Arabic notation and RT
     assert.doesNotMatch(prose, /[٠-٩⁰¹²³⁴⁵⁶⁷⁸⁹₋₀₁₂₃₄₅₆₇₈₉′″]|(?<![\p{Script=Arabic}\p{Mark}])[سص](?![\p{Script=Arabic}\p{Mark}])/u,
       `${name}: numbers and variables in prose must use native MathML`);
     const visible = lessonSource
+      // Ordered Markdown lists use ASCII markers. The Arabic stylesheet
+      // localizes their counters. Check the sequence and keep every item's text.
+      .replace(/^1\. .+(?:\n\d+\. .+)+/gm, list => list.split("\n").map((line, index) => {
+        const marker = `${index + 1}. `;
+        assert.ok(line.startsWith(marker), `${name}: expected list item ${marker}`);
+        return line.slice(marker.length);
+      }).join("\n"))
       .replace(/^id:.*$/gm, "")
       .replace(/^:::(?:mcq|exam-question)?$/gm, "")
       .replace(/^- \[[ x]\] [^|]+\|/gm, "")

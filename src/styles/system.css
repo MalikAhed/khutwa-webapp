@@ -3,7 +3,7 @@
 /* Shared native controls. Feature owners choose size/appearance through these roles. */
 .system-action {
   --action-fill:var(--system-white);
-  --action-ink:var(--system-blue-ink);
+  --action-ink:var(--system-blue-action-ink);
   --action-border:var(--system-border);
   --action-edge:var(--action-border);
   min-height:var(--action-height,var(--control-height));
@@ -26,11 +26,11 @@
 }
 .system-action--compact { --action-height:var(--control-height-compact); }
 .system-action--prominent { --action-height:var(--control-height-prominent); }
-.system-action--primary { --action-fill:var(--system-green-action); --action-border:var(--system-green-action); --action-edge:var(--system-green-action-edge); --action-ink:var(--system-action-ink); }
+.system-action--primary { --action-fill:var(--system-green-action); --action-border:var(--system-green-action); --action-edge:var(--system-green-action-edge); --action-ink:var(--system-green-ink); }
 .system-action--secondary { --action-border:#bde8ff; }
 .system-action:hover:not(:disabled) { filter:brightness(.98); }
 .system-action--primary:hover:not(:disabled) { --action-fill:var(--system-green-action-hover); --action-border:var(--system-green-action-hover); filter:none; }
-.system-action:disabled { --action-fill:var(--block); --action-border:var(--system-border); --action-edge:var(--system-border); --action-ink:var(--system-muted); cursor:not-allowed; }
+.system-action:disabled { --action-fill:var(--block); --action-border:var(--system-border); --action-edge:var(--system-border); --action-ink:var(--system-number-ink); cursor:not-allowed; }
 [aria-busy="true"] .system-action:disabled { cursor:wait; }
 .system-action:focus-visible { outline:3px solid var(--system-focus); outline-offset:4px; }
 /* Input modality, rather than viewport width, preserves external-keyboard access. */

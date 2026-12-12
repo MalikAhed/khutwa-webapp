@@ -1,6 +1,8 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createContentManifest } from "./content-manifest.mjs";
+import { createRuntimeFileFilter } from "./package-app.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function lineCount(source) {
@@ -34,20 +36,23 @@ for (const { file, lines, bytes } of sources.slice(0, 5)) {
   console.log(`- ${file}: ${lines} lines, ${(bytes / 1024).toFixed(1)} KiB`);
 }
 
-const assetFiles = await collectFiles(path.join(projectRoot, "assets"));
+// Use the same selection as the package so local textbooks and unused
+// source crops never count against the runtime budget.
+const includeAsset = await createRuntimeFileFilter(await createContentManifest(projectRoot));
+let assetCount = 0;
 let assetBytes = 0;
 let oversizedAssets = 0;
-for (const file of assetFiles) {
+for (const file of await collectFiles(path.join(projectRoot, "assets"))) {
+  if (!await includeAsset(file)) continue;
+  assetCount += 1;
   const { size } = await stat(file);
   assetBytes += size;
   if (size > 2 * 1024 * 1024) oversizedAssets += 1;
 }
-console.log(`Runtime asset inventory: ${(assetBytes / 1024 / 1024).toFixed(1)} MiB across ${assetFiles.length} files.`);
+console.log(`Runtime asset inventory: ${(assetBytes / 1024 / 1024).toFixed(1)} MiB across ${assetCount} files.`);
 if (oversizedAssets) console.warn(`Manageability warning: ${oversizedAssets} active assets exceed 2 MiB; optimize deliberately without replacing approved artwork.`);
 
 const failures = [];
-// The published course now spans seven subject paths with source-grounded
-// figures. Full source archives stay separate from the runtime package.
 if (assetBytes > 64 * 1024 * 1024) failures.push("Runtime assets exceed the 64 MiB question-course budget. Review compression and runtime use before adding large files.");
 const rootDocuments = (await readdir(projectRoot)).filter(name => name.endsWith(".md"));
 for (const name of rootDocuments) {

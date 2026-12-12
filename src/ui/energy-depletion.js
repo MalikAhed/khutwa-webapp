@@ -105,7 +105,7 @@ export function mountEnergyDepletion({ resourceStore, ownerId, learnerName = '',
         <h2 class="super-invitation__panel-title" hidden>كلّ المزايا، بلا حدود.</h2>
         <ul class="super-invitation__benefits">${SUPER_BENEFITS.map(benefit => `<li><span class="super-benefit__icon super-benefit__icon--${benefit.id}" aria-hidden="true"><img src="${benefit.icon}" width="48" height="48" alt="">${benefit.id === 'questions' ? infinityMark : ''}</span><span class="super-benefit__copy" aria-hidden="true"><strong>${benefit.title}</strong></span><span class="super-invitation__sr-only">${benefit.label}</span></li>`).join('')}</ul>
         <p class="super-invitation__reward">يتطلّب سوبر الاتصال مرة كل ٧ أيام لمزامنة التقدّم واستقبال التحديثات والمزايا الجديدة.</p>
-        <fieldset class="super-invitation__plans"><legend class="super-invitation__sr-only">اختر خطتك السنوية</legend>${SUPER_PLANS.map((plan,index) => `<label class="super-plan ${plan.recommended ? 'super-plan--recommended' : ''}"><input type="radio" name="super-plan" value="${plan.id}" ${index === 0 ? 'checked' : ''}>${plan.recommended ? '<span class="super-plan__recommendation"><img src="assets/icons/dashboard-levels.svg" alt="" width="14" height="14">موصى بها</span>' : ''}<span class="super-plan__main"><span class="super-plan__label">${plan.label}</span><span class="super-plan__pricing"><span class="super-plan__price"><bdi dir="ltr"><span class="super-plan__amount">${plan.priceIls}${plan.recommended ? `<del class="super-plan__original-price" aria-hidden="true">${plan.separatePriceIls}<span class="super-plan__original-currency"> ₪</span></del>` : ''}</span> ₪ <small>/ ${plan.period}</small></bdi>${plan.recommended ? `<span class="super-invitation__sr-only">وفّر ${plan.savingsPercent}% مقابل شراء ٩ مواد منفصلة بسعر ${plan.separatePriceIls} شيكل سنويًا، مقابل ${plan.priceIls} شيكل للخطة الشاملة. النسبة مقربة.</span>` : ''}</span></span></span></label>`).join('')}</fieldset>
+        <fieldset class="super-invitation__plans"><legend class="super-invitation__sr-only">اختر خطتك السنوية</legend>${SUPER_PLANS.map((plan,index) => `<label class="super-plan ${plan.recommended ? 'super-plan--recommended' : ''}"><input type="radio" name="super-plan" value="${plan.id}" ${index === 0 ? 'checked' : ''}>${plan.recommended ? '<span class="super-plan__recommendation"><img src="assets/icons/dashboard-levels.svg" alt="" width="14" height="14">موصى بها</span>' : ''}<span class="super-plan__main"><span class="super-plan__label">${plan.label}</span><span class="super-plan__pricing"><span class="super-plan__price"><bdi dir="ltr"><span class="super-plan__amount">${plan.priceIls}${plan.recommended ? `<del class="super-plan__original-price" aria-hidden="true">${plan.separatePriceIls}<span class="super-plan__original-currency"> ₪</span></del>` : ''}</span> ₪ <small>/ ${plan.period}</small></bdi>${plan.recommended ? `<span class="super-invitation__sr-only">وفّر ${plan.savingsPercent}% مقابل شراء ٩ مواد منفصلة بسعر ${plan.separatePriceIls} شيكل سنويًا، مقابل ${plan.priceIls} شيكل للخطة الشاملة. النسبة مقربة.</span>` : ''}</span>${plan === subjectPlan ? '<small class="super-plan__unit">لكل مادة</small>' : ''}</span></span></label>`).join('')}</fieldset>
         <a class="system-action system-action--gold energy-depletion__activate" data-super-subscribe ${readSubscriptionContact() ? 'role="button" tabindex="0"' : `href="${superContactUrl(SUPER_PLANS[0], [], learnerName)}"`} target="_blank" rel="noopener noreferrer"><span class="energy-depletion__activate-label">متابعة الاشتراك</span></a>
         <button class="system-action system-action--gold energy-depletion__activate" data-super-choose-subjects type="button" hidden><span class="energy-depletion__activate-label">متابعة الاشتراك</span></button>
         <p class="super-invitation__reward" data-gem-reward-progress></p>
@@ -115,7 +115,23 @@ export function mountEnergyDepletion({ resourceStore, ownerId, learnerName = '',
     </div>${superSubjectPickerMarkup(subjectPlan.priceIls, selection)}${checkoutMarkup}`;
     const checkout = mountPaymentCheckout(active,readSubscriptionContact);
     const picker = mountSuperSubjectPicker({ dialog:active, plan:subjectPlan, signal:controller.signal, learnerName, selection, checkout, getSubscriptionContact:readSubscriptionContact });
-    active.addEventListener('cancel',event => {event.preventDefault();if (active.dataset.step === 'checkout') checkout.back();else if (active.dataset.step === 'subjects') picker.back();else dismiss();},{signal:controller.signal});
+    const back = () => {
+      if (active.dataset.step === 'checkout') checkout.back();
+      else if (active.dataset.step === 'subjects') picker.back();
+      else dismiss();
+    };
+    // Repeated native close requests can become non-cancelable. Keep keyboard
+    // navigation inside the dialog until the learner returns to the plans.
+    active.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented) return;
+      event.preventDefault();
+      if (!event.repeat) back();
+    }, {signal:controller.signal});
+    active.addEventListener('cancel', event => {
+      event.preventDefault();
+      if (event.cancelable) back();
+      else dismiss();
+    }, {signal:controller.signal});
     active.querySelector('[data-energy-close]').addEventListener('click',dismiss,{signal:controller.signal});
     active.querySelector('[data-energy-resume]').addEventListener('click',() => {
       const reason = active.dataset.mode;

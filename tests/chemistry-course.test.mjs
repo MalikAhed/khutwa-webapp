@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import katex from "../assets/vendor/katex/katex.mjs";
-import { CHEMISTRY_LESSONS } from "../src/data/lessons/chemistry/chemistry-course.js";
+import { CHEMISTRY_LESSONS, FULL_BOOK_HYDROGEN_QUESTIONS } from "../src/data/lessons/chemistry/chemistry-course.js";
 import { loadSubjectLesson, loadSubjectLessonPart, subjectLessonRegistry } from "../src/data/lessons/subject-lesson-registry.js";
 import { getSubjectRoadmap } from "../src/data/subject-roadmaps.js";
 import { parseLessonMarkdown } from "../src/markdown/lesson-authoring.js";
@@ -15,7 +15,11 @@ test("chemistry publishes the replacement collection in its three-unit, 21-lesso
   assert.deepEqual(roadmap.units.map(unit => unit.lessons.length), [6, 7, 8]);
   assert.deepEqual(roadmap.units.map(unit => unit.lessons.flatMap(lesson => lesson.parts).reduce((count, part) => count + part.questionIds.length, 0)), [438, 245, 229]);
   assert.deepEqual(roadmap.units.flatMap(unit => unit.lessons).map(lesson => lesson.id), coverage.integration.lessons.map(lesson => lesson.lesson_id));
-  assert.equal(getSubjectCardPresentation({ id:"chemistry", name:"الكيمياء", status:"available" }).totalCount, 892);
+  const fullBookOnly = new Set(FULL_BOOK_HYDROGEN_QUESTIONS.flat());
+  const packet = CHEMISTRY_LESSONS.flatMap(lesson => lesson.questionIds).filter(id => !fullBookOnly.has(id));
+  assert.equal(packet.length, 892);
+  assert.ok(packet.includes("chemistry-oj-p037-q03"), "the duplicate keeps its published ID");
+  assert.equal(getSubjectCardPresentation({ id:"chemistry", name:"الكيمياء", status:"available" }).totalCount, 891);
   assert.deepEqual([...subjectLessonRegistry.keys()].filter(key => key.startsWith("chemistry:")), CHEMISTRY_LESSONS.map(lesson => `chemistry:${lesson.id}`));
 });
 

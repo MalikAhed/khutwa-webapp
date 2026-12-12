@@ -16,7 +16,7 @@ const manifest = {
 const fingerprints = {
   "arabic-1": "579cdb51e04e185dddd1ffc4f2a1597b89268448c565a303c1a55f18148400d2",
   "arabic-2": "8bad0b1ebafe9a1f67e92fd87e94dabe87c27bde4032fddec2b2b21a8304e9d3",
-  "english": "7e11bd8d560f943810108d2e7433f5007d88ae2e970f18a1a742395c1eadbcfd",
+  "english": "ccb95651dcd58711a51fe6084d9322c500d904bf36c3c1b47ad284b5ab142e9c",
   "geography": "a53c03a0424ed8c5f1dc2223942773a8f77ed035ae94fb8d11e317edd773097e",
   "history": "faa9ecb898d83056d67d72bfba0b2819afa5fc3bc236f7b45b2e8d730df27ec3",
   "information-technology": "0c0122a7847131b160a8a86cf2f622808b482fd973c511ccdc8a9c00ab69fa8a",

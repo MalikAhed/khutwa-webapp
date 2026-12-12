@@ -3,6 +3,7 @@ import test from "node:test";
 import { getPrototypeScenario } from "./fixtures/learner-scenarios.js";
 import { getIctPartQuestions } from "../src/data/lessons/ict/exam-lessons.js";
 import { getSubjectRoadmap } from "../src/data/subject-roadmaps.js";
+import { isCurriculumQuestionHidden } from "../src/data/curriculum-visibility.js";
 import { getCourseSubjects } from "../src/data/course.js";
 import { renderLearnerDashboardMarkup } from "../src/ui/learner-dashboard.js";
 import { getSubjectCardPresentation } from "../src/ui/course-map.js";
@@ -10,17 +11,16 @@ import { getLessonQuestionProgress } from "../src/domain/subject-question-progre
 import { getQuestionXp } from "../src/domain/question-rewards.js";
 import { MAX_LEVEL_XP } from "../src/domain/progression.js";
 
-const ictQuestionTotal = getSubjectRoadmap("ict").units.flatMap(unit => unit.lessons)
-  .filter(lesson => !lesson.hidden)
-  .flatMap(lesson => lesson.parts)
-  .reduce((total, part) => total + getIctPartQuestions(part.id).length, 0);
 const subjects = getCourseSubjects({ path:"scientific" }).filter(subject => subject.status !== "unpublished");
-const lessons = subjects.flatMap(subject => getSubjectRoadmap(subject.id).units.flatMap(unit => unit.lessons))
-  .filter(lesson => !lesson.hidden && !lesson.optional);
-const currentQuestionTotal = ictQuestionTotal + subjects.filter(subject => subject.id !== "ict")
-  .flatMap(subject => getSubjectRoadmap(subject.id).units.flatMap(unit => unit.lessons))
-  .filter(lesson => !lesson.hidden && !lesson.optional).flatMap(lesson => lesson.parts)
-  .reduce((total, part) => total + part.questionIds.length, 0);
+// Derive the expected totals from the published banks, including archived locations.
+const publishedLessons = subjects.flatMap(({ id }) => getSubjectRoadmap(id).units.flatMap(unit => unit.lessons)
+  .filter(lesson => !lesson.hidden && !lesson.optional)
+  .map(lesson => lesson.parts.flatMap(part => {
+    const ids = id === "ict" ? getIctPartQuestions(part.id).map(question => question.id) : part.questionIds;
+    return ids.filter(stepId => !isCurriculumQuestionHidden(stepId, id, lesson.id, part.id));
+  })));
+const lessons = publishedLessons.filter(ids => ids.length);
+const currentQuestionTotal = lessons.flat().length;
 
 test("guests have no dashboard while legacy member accounts retain access", () => {
   assert.equal(renderLearnerDashboardMarkup(getPrototypeScenario("visitor-supported").snapshot, "Guest"), "");
@@ -94,11 +94,13 @@ test("Home uses the same completed part, answers and rewards as the lesson store
   const learning = session.getLearnerHomeSnapshot().learning;
   assert.equal(learning.totalXp, 0, "retired teaching questions cannot award XP");
   assert.equal(learning.requiredLessonsCompleted, 0, "one old topic is not a whole textbook lesson");
+  assert.equal(publishedLessons.length, 123);
+  assert.equal(lessons.length, 116, "seven archived English lessons stay outside the Gaza packet");
   assert.equal(learning.curriculumLessonsTotal, lessons.length);
   assert.equal(learning.questionsSolved, 1);
   assert.equal(learning.currentQuestionsSolved, 0, "retired lesson steps cannot fill ICT question progress");
   assert.equal(learning.currentQuestionsTotal, currentQuestionTotal);
-  assert.equal(learning.subjects.ict.currentQuestionsTotal, ictQuestionTotal);
+  assert.equal(learning.subjects.ict.currentQuestionsTotal, 338);
   assert.equal(learning.progress, 0);
   const { getIctPartQuestions } = await import("../src/data/lessons/ict/exam-lessons.js");
   const questionId = getIctPartQuestions(key.partId)[0].id;

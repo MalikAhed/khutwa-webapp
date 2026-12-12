@@ -27,7 +27,9 @@ export function mountAppShell() {
   const template = getRequiredElement("#app-header-template");
   template.replaceWith(template.content);
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
-    if (!isUnlockedPage(item.dataset.page)) item.setAttribute("aria-disabled", "true");
+    if (isUnlockedPage(item.dataset.page)) return;
+    item.setAttribute("aria-disabled", "true");
+    item.setAttribute("aria-description", "قريبًا");
   });
   return {
     comingSoon:getRequiredElement(".coming-soon"), comingSoonToast:getRequiredElement("#coming-soon-toast"),

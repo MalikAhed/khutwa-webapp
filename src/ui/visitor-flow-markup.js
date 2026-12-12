@@ -152,8 +152,8 @@ export function signInMarkup({ signedIn = false } = {}) {
     ${field("identifier", "اسم المستخدم أو رقم الهاتف", 'autocomplete="username" maxlength="254" required')}
     ${field("password", "كلمة المرور", 'type="password" autocomplete="current-password" maxlength="128" required')}
     <p class="auth-hint">لكل حساب متصفح كمبيوتر واحد ومتصفح هاتف واحد. تسجيل الخروج لا يغيّر المتصفحات المسجّلة. لا تحذف بيانات الموقع.</p>
-    <div class="auth-form-status"><div class="visitor-callout visitor-callout--error" data-auth-error role="alert" hidden></div></div>
     <button class="visitor-primary system-action system-action--primary system-action--prominent" type="submit">تسجيل الدخول</button>
+    <div class="auth-form-status"><div class="visitor-callout visitor-callout--error" data-auth-error role="alert" hidden></div></div>
   </form>`;
   return authShell("تسجيل الدخول", signedIn ? "أدخل بيانات حسابك الآخر، أو أنشئ حسابًا جديدًا." : "مرحبًا بعودتك. أدخل بيانات حسابك للمتابعة.", form,
     '<span>ليس لديك حساب؟</span><button type="button" data-flow="register">إنشاء حساب</button>', { signedIn });

@@ -178,7 +178,8 @@ test("all published parts are unlocked while completion stays independent", () =
   const initial = renderSubjectRoadmapMarkup(roadmap);
   const initialButtons = [...initial.matchAll(/<button class="roadmap-part"[^>]*>/g)].map(match => match[0]);
   assert.equal(initialButtons.filter(button => button.includes('data-access-state="available"')).length, 5);
-  assert.doesNotMatch(initial, /roadmap-recommended/);
+  assert.doesNotMatch(initial, /موصى به/);
+  assert.equal((initial.match(/تدريب دون استهلاك طاقة/g) || []).length, 2);
   assert.doesNotMatch(initial, /data-roadmap-part="getting-started"/);
   assert.match(initial, /data-roadmap-part="access-basics"[^>]*>[\s\S]*?roadmap-part-number" aria-hidden="true">1</);
   const updated = renderSubjectRoadmapMarkup(roadmap, {

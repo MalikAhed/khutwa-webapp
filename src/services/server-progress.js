@@ -6,10 +6,13 @@ import { applyProgressUpdate, emptyPart, partKey, restorePartEntries } from "../
 
 // The server owns confirmed rewards. IndexedDB retains confirmed records and an
 // account-bound outbox so a lost response, reload or account switch can be retried.
-/** @param {{local:import('./indexeddb-progress.js').IndexedProgressAdapter, baseUrl?:string, fetchImpl?:typeof fetch, onError?:(error:unknown,ownerId:string)=>void, onResources?:(owner:string,value:any,id?:string,gemReward?:number)=>void, requiresOnlineAnswer?:(owner:string,key?:any)=>boolean}} options @returns {import('./subject-progress-store.js').ProgressAdapter} */
-export function createServerProgressAdapter({ local, baseUrl = "/api/progress", fetchImpl = globalThis.fetch, onError = console.warn, onResources, requiresOnlineAnswer = () => false }) {
+/** @param {{local:import('./indexeddb-progress.js').IndexedProgressAdapter, baseUrl?:string, fetchImpl?:typeof fetch, onError?:(error:unknown,ownerId:string)=>void, onResources?:(owner:string,value:any,id?:string,gemReward?:number)=>void, canUpload?:(owner:string)=>boolean, requiresOnlineAnswer?:(owner:string,key?:any)=>boolean}} options @returns {import('./subject-progress-store.js').ProgressAdapter} */
+export function createServerProgressAdapter({ local, baseUrl = "/api/progress", fetchImpl = globalThis.fetch, onError = console.warn, onResources, canUpload = () => true, requiresOnlineAnswer = () => false }) {
   /** @param {string} ownerId @param {object} [body] @returns {Promise<Map<string,PartRecord>>} */
   async function request(ownerId, body) {
+    // Recheck before each request, including after a tab switches accounts
+    // midway through a queue. Pending entries stay local until acknowledged.
+    if (!canUpload(ownerId)) throw new Error("Progress is waiting for account verification.");
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),12000);
     try {
@@ -85,6 +88,7 @@ export function createServerProgressAdapter({ local, baseUrl = "/api/progress", 
     readCached,
     read:readCached,
     async sync(ownerId) {
+      if (!canUpload(ownerId)) return;
       await flush(ownerId);
       const records=await request(ownerId);
       await local.confirm(ownerId,records);

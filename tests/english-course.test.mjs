@@ -49,7 +49,12 @@ test("Gaza English follows each track's packet and retains previous Elmi progres
   const saved = { ...emptyPart(), completedStepIds:[archived.stepId], completed:true, rewardXp:xp };
   const records = new Map([[partKey(archived), saved]]);
   const progress = homeLearningSummary(records, [published]);
-  // Two repeated questions in Unit 1 share credit with their canonical questions.
+  const packet = ENGLISH_LESSONS.filter(lesson => [1, 3, 7, 8, 9].includes(lesson.unit))
+    .flatMap(lesson => lesson.parts.flatMap(part => part.questionIds));
+  assert.equal(packet.length, 979);
+  const retired = ["eng-2023-p008-qtext2-2020-c-2", "eng-2023-p008-qtext2-2020-d-2"];
+  assert.deepEqual(visible.units.flatMap(unit => unit.lessons.flatMap(lesson => lesson.parts.flatMap(part => part.questionIds))),
+    packet.filter(id => !retired.includes(id)));
   assert.equal(progress.currentQuestionsTotal, 977);
   assert.equal(progress.currentQuestionsSolved, 0);
   assert.equal(progress.totalXp, xp);

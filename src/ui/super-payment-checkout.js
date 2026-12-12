@@ -12,8 +12,8 @@ export const checkoutMarkup = `<section class="super-subject-picker" data-checko
     <input data-checkout-phone type="tel" dir="ltr" autocomplete="tel" maxlength="48" aria-describedby="checkout-phone-help"></label>
   <p id="checkout-phone-help">أدخل رقم واتساب الذي تريد أن نرسل إليه التأكيد، أو تابع دون رقم.</p>
   <p role="status" data-checkout-status></p>
-  <button type="button" class="system-action system-action--gold" data-checkout-save>حفظ الطلب وفتح واتساب</button>
-  <a class="system-action system-action--gold" data-checkout-chat target="_blank" rel="noopener noreferrer" hidden>فتح واتساب</a>
+  <button type="button" class="system-action system-action--gold" data-checkout-save><span>حفظ الطلب وفتح واتساب</span></button>
+  <a class="system-action system-action--gold" data-checkout-chat target="_blank" rel="noopener noreferrer" hidden><span>فتح واتساب</span></a>
 </section>`;
 
 export function mountPaymentCheckout(dialog, getContact) {
@@ -22,6 +22,7 @@ export function mountPaymentCheckout(dialog, getContact) {
   const provider = panel.querySelector('select');
   const phone = panel.querySelector('[data-checkout-phone]');
   const save = panel.querySelector('[data-checkout-save]');
+  const saveLabel = save.querySelector('span');
   const chat = panel.querySelector('a');
   const status = panel.querySelector('[role=status]');
   let order, previous, version = 0;
@@ -81,7 +82,7 @@ export function mountPaymentCheckout(dialog, getContact) {
       if (record.status === 'verified') {
         localStorage.removeItem(key);
         status.textContent = 'تم تأكيد دفع الطلب السابق وتفعيله. يمكنك إنشاء طلب تجديد جديد.';
-        save.textContent = 'إنشاء طلب تجديد جديد وفتح واتساب';
+        saveLabel.textContent = 'إنشاء طلب تجديد جديد وفتح واتساب';
         save.disabled = provider.disabled = phone.disabled = false;
         popup?.close();
         return;
@@ -118,9 +119,10 @@ export function mountPaymentCheckout(dialog, getContact) {
       step:dialog.dataset.step || 'plans', title:dialog.getAttribute('aria-labelledby'),trigger};
     order = {planLabel:plan.label, accountId:getContact()?.accountId, ids:subjects.length ? subjects.map(s => s.id).sort() : null,
       label:subjects.length ? subjects.map(s => s.name).join('، ') : plan.label,amountMinor:plan.priceIls * 100 * (subjects.length || 1)};
-    panel.querySelector('[data-checkout-summary]').textContent = `${order.label} · ${order.amountMinor / 100} ₪ / سنة`;
+    const unitPrice = subjects.length ? ` · ${plan.priceIls} ₪ لكل مادة في السنة` : '';
+    panel.querySelector('[data-checkout-summary]').textContent = `${order.label}${unitPrice} · المجموع: ${order.amountMinor / 100} ₪ / سنة`;
     status.textContent = '';
-    save.textContent = 'حفظ الطلب وفتح واتساب';
+    saveLabel.textContent = 'حفظ الطلب وفتح واتساب';
     const accountPhone = getContact()?.phone;
     phone.value = normalizePaymentReplyPhone(accountPhone) ? accountPhone : '';
     phone.removeAttribute('aria-invalid');
